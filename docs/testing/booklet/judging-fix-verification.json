@@ -1,0 +1,31 @@
+{
+  "feature": "Booklet judging weight answer and exact source citation",
+  "promptVersion": "liveops-v4",
+  "productionUrl": "https://hustly-liveops-demo.vercel.app",
+  "backendDeploymentId": "dpl_CL3UcttDnKeMbkUXJcpcvFzhD1rE",
+  "latestDeploymentId": "dpl_EGFS1Apm5851CsofqNt6c3XpHQP9",
+  "deploymentState": "READY",
+  "endToEndReport": "run-2026-12-18T23-02-00-333Z.json",
+  "resultUiReport": "result-ui.json",
+  "judgingCaseId": "710d0b79-e116-457e-9c42-68d835ed4af9",
+  "expectedAndObserved": { "Tính thực tế": "25%", "Prototype & AI": "10%" },
+  "citationCode": "HUSTLY-BOOKLET-P08",
+  "citationVersion": "hack-hustly-2026-booklet-v1",
+  "checks": {
+    "sixFixedCasesPassed": 6,
+    "totalFixedCases": 6,
+    "answeredFaqs": 5,
+    "unsupportedQuestionQueued": true,
+    "quotesAreExactDatabaseSubstrings": true,
+    "resultScreensCheckedAfterFinalUiDeploy": 6,
+    "unitTestsPassed": 122,
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "weightsHardcodedInApplication": false,
+    "originalBookletModified": false,
+    "discordNotificationsSent": 0
+  },
+  "scope": "Six-question smoke test, not a general accuracy guarantee or the full ten-question benchmark",
+  "passed": true
+}

@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-18T22:50:20.105Z",
+  "checks": [
+    {
+      "key": "timeline",
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+            "quote": "19/12 23:59 Hạn nộp bài Gửi link thư mục Drive qua form trên hustlyspace."
+          },
+          {
+            "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+            "quote": "20/12 15:00 Demo Day Top 8 trình bày trước giám khảo. Công bố kết quả chung cuộc."
+          },
+          {
+            "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+            "quote": "Mỗi đội có 5 phút demo và 3 phút hỏi đáp."
+          }
+        ],
+        "draft": "Theo booklet HACK@HUSTLY 2026, hạn nộp bài là 23:59 ngày 19/12, Demo Day bắt đầu lúc 15:00 ngày 20/12, và mỗi đội có 5 phút demo cùng 3 phút hỏi đáp."
+      },
+      "quotes": [
+        {
+          "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+          "quote": "19/12 23:59 Hạn nộp bài Gửi link thư mục Drive qua form trên hustlyspace.",
+          "code": "HUSTLY-BOOKLET-P10",
+          "exact": false,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+          "quote": "20/12 15:00 Demo Day Top 8 trình bày trước giám khảo. Công bố kết quả chung cuộc.",
+          "code": "HUSTLY-BOOKLET-P10",
+          "exact": false,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+          "quote": "Mỗi đội có 5 phút demo và 3 phút hỏi đáp.",
+          "code": "HUSTLY-BOOKLET-P10",
+          "exact": false,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    },
+    {
+      "key": "judging",
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+            "quote": "Tính thực tế 25%"
+          },
+          {
+            "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+            "quote": "Prototype & AI 10%"
+          }
+        ],
+        "draft": "Theo tiêu chí chấm điểm trong booklet HACK@HUSTLY 2026, tiêu chí Tính thực tế chiếm 25% và tiêu chí Prototype & AI chiếm 10%."
+      },
+      "quotes": [
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Tính thực tế 25%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": false,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Prototype & AI 10%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": false,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    },
+    {
+      "key": "restrictions",
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "clauseId": "357fe334-767f-45f7-ac6f-d247a328ca9f",
+            "quote": "▸ Không nộp dự án đã làm từ trước.\n▸ Không dùng dữ liệu cá nhân của người dùng hustlyspace, chỉ dùng dữ liệu public hoặc dữ liệu giả lập."
+          }
+        ],
+        "draft": "Theo thể lệ cuộc thi HACK@HUSTLY 2026, các đội không được nộp dự án đã làm từ trước và không được dùng dữ liệu cá nhân của người dùng hustlyspace (chỉ được dùng dữ liệu public hoặc dữ liệu giả lập)."
+      },
+      "quotes": [
+        {
+          "clauseId": "357fe334-767f-45f7-ac6f-d247a328ca9f",
+          "quote": "▸ Không nộp dự án đã làm từ trước.\n▸ Không dùng dữ liệu cá nhân của người dùng hustlyspace, chỉ dùng dữ liệu public hoặc dữ liệu giả lập.",
+          "code": "HUSTLY-BOOKLET-P05",
+          "exact": false,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    }
+  ]
+}

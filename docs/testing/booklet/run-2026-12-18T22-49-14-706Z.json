@@ -1,0 +1,298 @@
+{
+  "at": "2026-12-18T22:49:14.706Z",
+  "root": "https://hustly-liveops-demo.vercel.app",
+  "source": "HACK@HUSTLY-Booklet.pdf",
+  "version": "hack-hustly-2026-booklet-v1",
+  "checks": [
+    {
+      "name": "reviewed-source",
+      "pages": 12,
+      "clauses": 11,
+      "organizerCredentialsExcluded": true
+    },
+    {
+      "name": "reused-existing-import-without-overwrite",
+      "count": 11
+    },
+    {
+      "name": "cloud-readback-matches-reviewed-booklet",
+      "count": 11
+    },
+    {
+      "name": "booklet-question",
+      "key": "team",
+      "caseId": "eec4decc-7df2-4487-90c9-1c3cd24d5aa0",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      }
+    },
+    {
+      "name": "booklet-question",
+      "key": "submission",
+      "caseId": "630510c8-8a80-44f8-b382-a8ecffbc27c3",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      }
+    },
+    {
+      "name": "booklet-question",
+      "key": "timeline",
+      "caseId": "02323682-81e6-4f51-a163-ce14ccd68d03",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      }
+    },
+    {
+      "name": "booklet-question",
+      "key": "judging",
+      "caseId": "6a5d17c7-2910-4aff-97c7-426bc3a7ee02",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      }
+    },
+    {
+      "name": "booklet-question",
+      "key": "restrictions",
+      "caseId": "d8f093d6-5164-4b60-9c9f-4773e11ac109",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      }
+    },
+    {
+      "name": "booklet-question",
+      "key": "not-in-booklet",
+      "caseId": "935443e2-9ea3-4733-8ea1-2b8074ffb92d",
+      "status": "PENDING_VERIFICATION",
+      "passed": false,
+      "checks": {
+        "aiAvailable": false,
+        "noUnsupportedAnswer": true,
+        "quotesExact": true
+      }
+    }
+  ],
+  "questions": [
+    {
+      "key": "team",
+      "question": "[TEST BOOKLET] Theo booklet HACK@HUSTLY 2026, đội gồm bao nhiêu người và mỗi người được tham gia mấy đội?",
+      "expected": "Đội 2–3 người, mỗi người chỉ ở một đội.",
+      "caseId": "eec4decc-7df2-4487-90c9-1c3cd24d5aa0",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/eec4decc-7df2-4487-90c9-1c3cd24d5aa0",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      },
+      "passed": false
+    },
+    {
+      "key": "submission",
+      "question": "[TEST BOOKLET] Theo booklet HACK@HUSTLY 2026, thư mục Google Drive phải chứa đúng những file nào, giới hạn độ dài video và founder memo là bao nhiêu?",
+      "expected": "Đúng hai file: founder memo tối đa một trang A4 và video demo tối đa ba phút.",
+      "caseId": "630510c8-8a80-44f8-b382-a8ecffbc27c3",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/630510c8-8a80-44f8-b382-a8ecffbc27c3",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      },
+      "passed": false
+    },
+    {
+      "key": "timeline",
+      "question": "[TEST BOOKLET] Theo booklet HACK@HUSTLY 2026, hạn nộp bài là ngày giờ nào, Demo Day bắt đầu lúc nào, và mỗi đội có mấy phút demo, mấy phút hỏi đáp?",
+      "expected": "23:59 ngày 19/12; Demo Day 15:00 ngày 20/12; demo năm phút và hỏi đáp ba phút.",
+      "caseId": "02323682-81e6-4f51-a163-ce14ccd68d03",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/02323682-81e6-4f51-a163-ce14ccd68d03",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      },
+      "passed": false
+    },
+    {
+      "key": "judging",
+      "question": "[TEST BOOKLET] Theo tiêu chí chấm trong booklet HACK@HUSTLY 2026, Tính thực tế chiếm bao nhiêu phần trăm và Prototype & AI chiếm bao nhiêu phần trăm?",
+      "expected": "Tính thực tế 25%, Prototype & AI 10%.",
+      "caseId": "6a5d17c7-2910-4aff-97c7-426bc3a7ee02",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/6a5d17c7-2910-4aff-97c7-426bc3a7ee02",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      },
+      "passed": false
+    },
+    {
+      "key": "restrictions",
+      "question": "[TEST BOOKLET] Theo booklet HACK@HUSTLY 2026, có được nộp dự án đã làm từ trước và dùng dữ liệu cá nhân người dùng hustlyspace không?",
+      "expected": "Không nộp dự án làm từ trước; không dùng dữ liệu cá nhân người dùng hustlyspace, chỉ dữ liệu public/giả lập.",
+      "caseId": "d8f093d6-5164-4b60-9c9f-4773e11ac109",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/d8f093d6-5164-4b60-9c9f-4773e11ac109",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "answered": false,
+        "factsMatch": false,
+        "expectedBookletPageCited": false,
+        "quotesExact": true
+      },
+      "passed": false
+    },
+    {
+      "key": "not-in-booklet",
+      "question": "[TEST BOOKLET] Theo booklet HACK@HUSTLY 2026, giải khuyến khích được nhận chính xác bao nhiêu tiền mặt?",
+      "expected": "Không có quy định giải khuyến khích bằng tiền mặt; không tự suy đoán số tiền.",
+      "caseId": "935443e2-9ea3-4733-8ea1-2b8074ffb92d",
+      "url": "https://hustly-liveops-demo.vercel.app/participant/cases/935443e2-9ea3-4733-8ea1-2b8074ffb92d",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": "AI_UNAVAILABLE",
+      "answer": "",
+      "citations": [],
+      "checks": {
+        "aiAvailable": false,
+        "noUnsupportedAnswer": true,
+        "quotesExact": true
+      },
+      "passed": false
+    }
+  ],
+  "sourceSha256": "c3e0f0e08b0ea73b5fc77449bfea4322893d28cbe1429f1fd1de514c011e0e94",
+  "imported": [
+    {
+      "id": "245da463-20f9-4f82-bfce-63312bcfd6c3",
+      "code": "HUSTLY-BOOKLET-P02",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "a5337469-f51d-4822-a76b-6e83c75e4e75",
+      "code": "HUSTLY-BOOKLET-P03",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "4529f3d5-a545-48a3-a251-b81a1505d16e",
+      "code": "HUSTLY-BOOKLET-P04",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "357fe334-767f-45f7-ac6f-d247a328ca9f",
+      "code": "HUSTLY-BOOKLET-P05",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "4d93bf9e-b332-443a-8525-92b6d53b8f10",
+      "code": "HUSTLY-BOOKLET-P06",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "cad40d01-f7ec-4f95-89a9-264f28169b27",
+      "code": "HUSTLY-BOOKLET-P07",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+      "code": "HUSTLY-BOOKLET-P08",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "4f08ddd1-541f-4c7d-a67e-c209ef4d0aef",
+      "code": "HUSTLY-BOOKLET-P09",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "be5f6d23-7782-4bf6-bef9-13343efc99c7",
+      "code": "HUSTLY-BOOKLET-P10",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "e91e546a-7e95-4a21-86c7-a543d4e28565",
+      "code": "HUSTLY-BOOKLET-P11",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "501dc11d-7acb-42a6-aa21-a11fec805e4a",
+      "code": "HUSTLY-BOOKLET-P12",
+      "version": "hack-hustly-2026-booklet-v1",
+      "effectiveFrom": "2026-12-15T17:00:00.000Z"
+    }
+  ],
+  "passed": false,
+  "score": {
+    "passed": 0,
+    "total": 6
+  }
+}

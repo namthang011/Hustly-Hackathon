@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-18T21:05:40.921Z",
+  "caseId": "170b61ea-ef8f-4222-976d-ad7da8d0107e",
+  "readOnly": true,
+  "checks": [
+    {
+      "role": "participant",
+      "step": "tracking",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "participant",
+      "step": "result",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "participant",
+      "step": "tracking",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "participant",
+      "step": "result",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "participant",
+      "step": "tracking",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "participant",
+      "step": "result",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "evidence",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "proposal",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "review",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "publication",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "evidence",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "proposal",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "review",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "publication",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "evidence",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "proposal",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "review",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "operator",
+      "step": "publication",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "evidence",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "review",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "publication",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "delivery",
+      "width": 390,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "evidence",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "review",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "publication",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "delivery",
+      "width": 320,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "evidence",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "review",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "publication",
+      "width": 1440,
+      "activeVisible": true
+    },
+    {
+      "role": "approver",
+      "step": "delivery",
+      "width": 1440,
+      "activeVisible": true
+    }
+  ],
+  "passed": true
+}

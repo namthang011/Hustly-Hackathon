@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-18T22:38:30.318Z",
+  "root": "https://hustly-liveops-demo.vercel.app",
+  "simulated": true,
+  "checks": [
+    {
+      "name": "non-operator-api-and-page-denied"
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "pdf",
+      "databaseCount": 7
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "docx",
+      "databaseCount": 7
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "md",
+      "databaseCount": 7
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "txt",
+      "databaseCount": 7
+    },
+    {
+      "name": "review-and-save-to-db",
+      "count": 2,
+      "version": "test-MXTKKTRJ"
+    },
+    {
+      "name": "duplicate-import-blocked",
+      "status": 409
+    },
+    {
+      "name": "mobile-no-overflow"
+    },
+    {
+      "name": "gemini-cites-imported-rule",
+      "caseId": "7b4bed00-e66d-4bfe-979c-a858956ce44e",
+      "status": "ANSWERED",
+      "citations": 1
+    }
+  ],
+  "pageErrors": [],
+  "imported": [
+    {
+      "id": "40ca6562-9e77-427e-9771-b7ed9c8bf5dd",
+      "code": "IMPORT-MXTKKTRJ-1",
+      "version": "test-MXTKKTRJ",
+      "text": "Điều 1. GIẢ LẬP\nMã nhận quà kiểm thử là SENVANG42."
+    },
+    {
+      "id": "b2fdd3b0-7c8f-4d71-82b3-1fe8dd1aa269",
+      "code": "IMPORT-MXTKKTRJ-2",
+      "version": "test-MXTKKTRJ",
+      "text": "Điều 2. GIẢ LẬP\nMỗi đội kiểm thử được nhận một huy hiệu."
+    }
+  ],
+  "caseId": "7b4bed00-e66d-4bfe-979c-a858956ce44e",
+  "analysis": {
+    "status": "ANSWERED",
+    "error": null,
+    "citations": [
+      {
+        "quote": "Điều 1. GIẢ LẬP\nMã nhận quà kiểm thử là SENVANG42.",
+        "code": "IMPORT-MXTKKTRJ-1",
+        "version": "test-MXTKKTRJ"
+      }
+    ],
+    "answer": "Theo thể lệ kiểm thử, mã nhận quà kiểm thử là SENVANG42."
+  },
+  "passed": true
+}

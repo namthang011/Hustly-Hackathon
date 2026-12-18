@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.env*
+demo-accounts.local.md
+docs
+tests
+scripts
+*.pdf
+*.tsbuildinfo
+.local-archive
+.local-reference

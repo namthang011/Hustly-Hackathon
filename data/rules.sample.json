@@ -1,0 +1,61 @@
+{
+  "label": "Dữ liệu giả lập, không phải thể lệ chính thức",
+  "clauses": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "code": "DEADLINE",
+      "text": "Hạn nộp bài chính thức là 23:59 ngày 19/12/2026, múi giờ Asia/Bangkok.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "code": "TEAM",
+      "text": "Mỗi đội có từ 2 đến 3 thành viên.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "code": "EXCEPTION",
+      "text": "Ngoại lệ do sự cố hệ thống cần BTC xác minh log và Approver phê duyệt.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "code": "TRACK-A",
+      "text": "Hạn nộp phụ lục nhánh thử nghiệm là 21:00 ngày 19/12/2026.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "code": "TRACK-B",
+      "text": "Hạn nộp phụ lục nhánh thử nghiệm là 22:00 ngày 19/12/2026.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "code": "EDIT-A",
+      "text": "Đội được sửa phụ lục nhánh thử nghiệm sau khi nộp.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "code": "EDIT-B",
+      "text": "Đội không được sửa phụ lục nhánh thử nghiệm sau khi nộp.",
+      "version": "demo-v1",
+      "effectiveFrom": "2026-12-01T00:00:00+07:00",
+      "effectiveTo": null
+    }
+  ]
+}

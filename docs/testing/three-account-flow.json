@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-18T19:21:41.189Z",
+  "simulated": true,
+  "checks": [
+    {
+      "name": "three-separate-password-logins-and-access",
+      "passed": true
+    },
+    {
+      "name": "participant-submitted",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "status": 201
+    },
+    {
+      "name": "anonymous-publication-and-private-evidence",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "participant-sees-published-decision",
+      "status": "PUBLISHED"
+    },
+    {
+      "name": "database-three-actors-and-discord-delivery",
+      "passed": true,
+      "deliveryStatus": "SENT",
+      "attempts": 1
+    },
+    {
+      "name": "Captain Hook",
+      "channelId": "1433890723840917575",
+      "guildId": "1433890723220164630",
+      "channelUrl": "https://discord.com/channels/1433890723220164630/1433890723840917575"
+    }
+  ],
+  "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+  "publication": {
+    "id": "ef89a25a-471c-4040-9bdc-97517cb879cf",
+    "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+    "revisionNo": 1,
+    "deliveryId": "ce23658b-d71b-42d0-a423-bba3d978df1e",
+    "officialPath": "/official/c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+    "notification": {
+      "status": "SENT",
+      "error": null
+    }
+  },
+  "audit": {
+    "status": "PUBLISHED",
+    "created_by": "10000000-0000-4000-8000-000000000001",
+    "operator_id": "10000000-0000-4000-8000-000000000002",
+    "approver_id": "10000000-0000-4000-8000-000000000003",
+    "decision": "APPROVE",
+    "reason": "GIẢ LẬP: log và điều khoản phù hợp, chỉ duyệt ca thử nghiệm.",
+    "revision_no": 1,
+    "delivery_status": "SENT",
+    "attempts": 1,
+    "sent_at": "2026-12-18T19:21:52.025Z"
+  },
+  "discordTarget": {
+    "name": "Captain Hook",
+    "channelId": "1433890723840917575",
+    "guildId": "1433890723220164630",
+    "channelUrl": "https://discord.com/channels/1433890723220164630/1433890723840917575"
+  },
+  "passed": true
+}

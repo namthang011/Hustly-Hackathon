@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-18T23:05:28.622Z",
+  "deploymentId": "dpl_EGFS1Apm5851CsofqNt6c3XpHQP9",
+  "readOnly": true,
+  "checks": [
+    {
+      "key": "team",
+      "caseId": "ce38a454-618c-4d00-8ac5-835b30945a0d",
+      "status": 200,
+      "citationsShown": true
+    },
+    {
+      "key": "submission",
+      "caseId": "d7d0ff28-03e7-4cda-b3cc-5187023944ba",
+      "status": 200,
+      "citationsShown": true
+    },
+    {
+      "key": "timeline",
+      "caseId": "3f150159-5873-462e-a651-0c673af0c575",
+      "status": 200,
+      "citationsShown": true
+    },
+    {
+      "key": "judging",
+      "caseId": "710d0b79-e116-457e-9c42-68d835ed4af9",
+      "status": 200,
+      "citationsShown": true
+    },
+    {
+      "key": "restrictions",
+      "caseId": "0bee4e84-e785-476b-a285-0b064c09b134",
+      "status": 200,
+      "citationsShown": true
+    },
+    {
+      "key": "not-in-booklet",
+      "caseId": "96ba7e1f-8b41-4a9b-830a-8d8fb587d8e4",
+      "status": 200,
+      "citationsShown": false
+    }
+  ],
+  "passed": true
+}

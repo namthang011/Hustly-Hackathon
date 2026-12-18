@@ -1,0 +1,13 @@
+{
+  "label": "Log giả lập cho golden demo, không phải bằng chứng thực tế",
+  "events": [
+    {
+      "at": "2026-12-19T23:58:00+07:00",
+      "event": "SUBMISSION_UNAVAILABLE"
+    },
+    {
+      "at": "2026-12-20T00:02:00+07:00",
+      "event": "SUBMISSION_RESTORED"
+    }
+  ]
+}

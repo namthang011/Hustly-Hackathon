@@ -1,0 +1,66 @@
+{
+  "source": "HACK@HUSTLY-Booklet.pdf",
+  "sourceSha256": "c3e0f0e08b0ea73b5fc77449bfea4322893d28cbe1429f1fd1de514c011e0e94",
+  "version": "hack-hustly-2026-booklet-v1",
+  "omitted": [
+    "Cover page",
+    "Shared organizer account names/passwords and examples on page 12"
+  ],
+  "clauses": [
+    {
+      "page": 2,
+      "code": "HUSTLY-BOOKLET-P02",
+      "text": "ABOUT HUSTLYSPACE ▸\nWhat is hustlyspace?\tWhat is hustlyspace?\nhustlyspace giúp người trẻ tìm cuộc thi và đồng đội, đồng thời giúp\nban tổ chức (BTC) đăng tin, nhận đăng ký và vận hành cuộc thi.\nSau gần 6 tháng ra mắt (cuối tháng 6/2026), hustlyspace đã có:\n2.500+\t2.500+\nngười dùng\n200+\t200+\ncuộc thi\nHUSTLYSPACE TODAY\n01 Khám phá cuộc thi: cuộc thi ở mọi lĩnh vực: kinh doanh, công nghệ,\nthiết kế, viết, nghiên cứu…\n02 Tham gia cuộc thi trọn vẹn: tìm đồng đội, đăng ký và nhận cập\nnhật từ BTC ngay trên hustlyspace.\n03 Công cụ cho ban tổ chức (BTC): đăng cuộc thi, nhận đăng ký và\nquản lý thí sinh trên một dashboard. HACK@HUSTLY cũng được tổ\nchức trên đây.\nNhưng đây mới chỉ là điểm bắt đầu.\tNhưng đây mới chỉ là điểm bắt đầu."
+    },
+    {
+      "page": 3,
+      "code": "HUSTLY-BOOKLET-P03",
+      "text": "THE CHALLENGE ▸\nIf you were\tIf you were\nhustlyspace's founder\thustlyspace's founder\ntomorrow, what would\ttomorrow, what would\nyou build next?\tyou build next?\nKhông có đáp án đúng hay sai. Team hustlyspace muốn nhìn sản\nphẩm qua góc nhìn của bạn: bạn thấy gì, và nếu được quyết, bạn sẽ\nlàm gì.\nYOUR TASK\nChọn 1 trong 3 hướng và đề xuất một giải pháp dựa\ntrên AI\nEnhance, Expand hoặc Pivot. Không bắt buộc code, nhưng phải có\nprototype bấm qua được flow chính."
+    },
+    {
+      "page": 4,
+      "code": "HUSTLY-BOOKLET-P04",
+      "text": "3 DIRECTIONS ▸\nPick a\tPick a direction\tdirection\n01 Enhance\tEnhance\nLàm sao để những gì hustlyspace đang có tốt hơn hẳn?\nVí dụ: bất kỳ khâu nào trong trải nghiệm hiện tại, như khám phá cuộc thi,\nonboarding, ghép đội, đăng ký, làm việc nhóm, vận hành và chấm thi phía BTC,\ngiữ chân người dùng.\n02 Expand\tExpand\nTừ nền tảng hiện có, hustlyspace nên mở thêm mảng nào?\nVí dụ: một nhóm người dùng mới (CLB, nhà trường, doanh nghiệp, mentor, nhà\ntài trợ), một nhu cầu mới (dự án, việc làm, học kỹ năng, gọi vốn, hồ sơ năng\nlực), hoặc một thị trường mới (Đông Nam Á).\n03 Pivot\tPivot\nNếu là founder, bạn sẽ đưa hustlyspace sang hướng nào? Vì\nsao?\nVí dụ: một hướng đi mà team hustlyspace chưa từng nghĩ tới."
+    },
+    {
+      "page": 5,
+      "code": "HUSTLY-BOOKLET-P05",
+      "text": "RULES ▸\nRules\tRules & submission\t& submission\n▸ Đội 2–3 người. Mỗi người chỉ được ở 1 đội.\n▸ Không bắt buộc code. Nếu có, code phải được viết trong thời gian thi (từ kickoff\nđến hạn nộp). Được dùng mọi công cụ, kể cả AI và no-code.\n▸ Không nộp dự án đã làm từ trước.\n▸ Không dùng dữ liệu cá nhân của người dùng hustlyspace, chỉ dùng dữ liệu public\nhoặc dữ liệu giả lập.\nWHAT TO SUBMIT\nPrototype \tLink bấm thử được, đi hết flow chính (Figma, no-code hay web\nđều được). Ảnh tĩnh và slide không tính. Link phải mở được đến\nhết 20/12.\nRepo \tNice to have. Link GitHub public, có README hướng dẫn chạy.\nVideo \tTối đa 3 phút, trình bày ý tưởng và cách sản phẩm hoạt động.\nHình thức tự do: quay màn hình, thuyết minh, quay mặt,\nmotion…\nFounder memo \tTối đa 1 trang A4, theo khung ở trang 07. Dòng đầu ghi link\nprototype và repo (nếu có).\n▸ Hướng dẫn nộp bài: xem trang tiếp theo."
+    },
+    {
+      "page": 6,
+      "code": "HUSTLY-BOOKLET-P06",
+      "text": "HOW TO SUBMIT ▸\nSubmission\tSubmission checklist\tchecklist\nHoàn thành 4 bước dưới đây trước 23:59 ngày 19/12.\n1 Tạo thư mục Google Drive, đặt tên theo định dạng\nTÊNĐỘI_HACK@HUSTLY_2026\nVD: TeamABC_HACK@HUSTLY_2026\n2 Đưa đúng 2 file vào thư mục\nFounder memo (tối đa 1 trang A4) và video demo (tối đa 3 phút). Link prototype\nvà repo (nếu có) ghi ngay dòng đầu memo.\n3 Bật quyền chia sẻ thư mục\nBất kỳ ai có đường liên kết đều xem được\n4 Gửi link thư mục qua form trên hustlyspace\nEXAMPLE\nTeamABC_HACK@HUSTLY_2026/\n├─ FounderMemo.pdf\n└─ Video.mp4\nDòng đầu memo:\nPrototype: https://…\nRepo: https://github.com/…"
+    },
+    {
+      "page": 7,
+      "code": "HUSTLY-BOOKLET-P07",
+      "text": "FOUNDER MEMO ▸\nFounder\tFounder memo\tmemo\nDòng đầu ghi link prototype và repo (nếu có), sau đó trả lời lần lượt 5\ncâu hỏi dưới đây.\n1 Bạn thấy gì khi dùng hustlyspace?\nVấn đề cụ thể bạn gặp, kèm ảnh chụp.\n2 Ai đang gặp vấn đề này?\nSinh viên, BTC hay doanh nghiệp? Hiện họ đang xoay xở ra sao?\n3 Bạn đề xuất gì?\nNêu hướng bạn chọn (Enhance, Expand hay Pivot) và giải thích trong 2–\n3 câu.\n4 AI làm được gì ở đây mà cách cũ không làm được?\n5 Vì sao hustlyspace nên làm nó?\nAi sẽ dùng, ai sẵn sàng trả tiền, và sau 6 tháng sản phẩm sẽ phát triển\nra sao?"
+    },
+    {
+      "page": 8,
+      "code": "HUSTLY-BOOKLET-P08",
+      "text": "JUDGING ▸\nJudging\tJudging criteria\tcriteria\nGiám khảo chấm từng tiêu chí theo thang 1–5, quy đổi theo trọng số ra thang\n100. Điểm của đội là trung bình cộng điểm các giám khảo.\nTính thực tế \t25%\nhustlyspace có thể làm trong 1–3 tháng không? Chi phí, dữ liệu và vận hành có khả thi\nkhông?\nInsight \t20%\nĐội có nhìn ra điều team hustlyspace chưa thấy không?\nTầm nhìn \t20%\nNếu làm thật, sản phẩm có lớn lên và tồn tại lâu dài được không?\nSáng tạo \t15%\nÝ tưởng hoặc cách làm có mới mẻ, bất ngờ, hay chỉ là điều ai cũng nghĩ ra?\nHiểu sản phẩm \t10%\nĐội có dùng hustlyspace thật không? Vấn đề nêu ra có đúng và cụ thể không?\nPrototype & AI \t10%\nPrototype có đi hết flow chính không? AI làm được gì mà cách cũ không làm được?"
+    },
+    {
+      "page": 9,
+      "code": "HUSTLY-BOOKLET-P09",
+      "text": "RUBRIC ▸\nScoring\tScoring rubric\trubric\nĐiểm 2 và 4 dành cho bài nằm giữa hai mức.\nTiêu chí \t1 — Yếu \t3 — Đạt \t5 — Xuất sắc\nTính thực tế \tCần nguồn lực hoặc dữ\nliệu hustlyspace không\ncó, khó triển khai\nTriển khai được nhưng\ncần làm lại nhiều\nGắn vào hustlyspace\nđược ngay, chi phí hợp\nlý, ship được trong 1–3\ntháng\nInsight \tVấn đề hiển nhiên, team\nđã biết sẵn\nCó góc nhìn hợp lý, có\nbằng chứng từ người\ndùng\nThấy được điều team\nchưa thấy, có bằng\nchứng thuyết phục\n(phỏng vấn, số liệu)\nTầm nhìn \tKhông rõ ai dùng, không\nrõ hướng đi tiếp\nRõ người dùng, có hướng\nphát triển\nCó vòng lặp tăng\ntrưởng, có người trả\ntiền, hợp với hướng dài\nhạn của hustlyspace\nSáng tạo \tSao chép tính năng có\nsẵn ở nơi khác\nCó điểm mới trong ý\ntưởng hoặc cách làm\nCách tiếp cận chưa ai\nlàm, khiến giám khảo\nphải nghĩ lại về bài toán\nHiểu sản phẩm \tChỉ đọc landing page,\nvấn đề nêu ra chung\nchung\nĐã dùng thật, chỉ ra 1–2\nđiểm nghẽn kèm ảnh\nchụp\nDùng cả vai sinh viên lẫn\nvai BTC, hiểu vì sao điểm\nnghẽn tồn tại\nPrototype & AI \tFlow đứt đoạn, nhiều\nmàn hình không bấm\nđược; AI chỉ là chatbot\ngắn thêm\nĐi hết flow chính, AI có\nvai trò rõ ràng (có thể\nmô phỏng)\nDùng được thật, AI chạy\nvới dữ liệu thật; bỏ AI đi\nthì ý tưởng không còn"
+    },
+    {
+      "page": 10,
+      "code": "HUSTLY-BOOKLET-P10",
+      "text": "TIMELINE ▸\nTimeline\tTimeline & judging\t& judging\nToàn bộ hackathon diễn ra trên Discord của hustlyspace.\n16/12 Kickoff\nCông bố đề và 10 tài khoản demo BTC. Bắt đầu build.\n19/12\n23:59\nHạn nộp bài\nGửi link thư mục Drive qua form trên hustlyspace.\n20/12\n12:00\nCông bố top 8\nDanh sách 8 đội vào Demo Day.\n20/12\n15:00\nDemo Day\nTop 8 trình bày trước giám khảo. Công bố kết quả\nchung cuộc.\nHOW WE JUDGE\nQualifying round\tQualifying round\nBTC chấm bài nộp và chọn top 8\nvào Demo Day.\nDemo Day\tDemo Day\nMỗi đội có 5 phút demo và 3 phút\nhỏi đáp. Giám khảo chấm lại từ đầu\ntheo rubric."
+    },
+    {
+      "page": 11,
+      "code": "HUSTLY-BOOKLET-P11",
+      "text": "PRIZES ▸\nPrizes\tPrizes & benefits\t& benefits\n01 · WINNER \t✦\n2.000.000đ\t2.000.000đ\nhustlyspace Logo Takeover\nẢnh đội thay cho logo hustlyspace trên\ncác kênh chính thức trong 1 tuần.\nConnection Day with hustlyspace\nBữa tối cùng toàn bộ team\nhustlyspace, trò chuyện về sản phẩm\nvà mở rộng network.\n02 · 2ND PRIZE\n1.000.000đ\t1.000.000đ\n▸ Connection Day with hustlyspace\n03 · 3RD PRIZE\n500.000đ\t500.000đ\n▸ Connection Day with hustlyspace\n04 · ALL PARTICIPANTS\nCertificate of Participation\nChứng nhận tham gia.\nFeatured on hustlyspace\nDự án được giới thiệu trên các kênh của\nhustlyspace.\nJudge Feedback\nNhận xét ngắn từ ban giám khảo."
+    },
+    {
+      "page": 12,
+      "code": "HUSTLY-BOOKLET-P12",
+      "text": "MORE INFO ▸\nOwnership\tOwnership\n▸ Code và sản phẩm thuộc về đội.\n▸ hustlyspace được tham khảo ý tưởng trong bài nộp để định hướng sản phẩm.\n▸ hustlyspace được dùng code và phát triển tiếp bất kỳ bài nộp nào, không cần\nthỏa thuận thêm.\n▸ Ý tưởng được đưa vào sản phẩm sẽ được ghi credit công khai cho đội.\n\nQ&A\tQ&A\nHỏi trong kênh #help trên Discord,\nBTC trả lời trong ngày."
+    }
+  ]
+}

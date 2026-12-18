@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-18T22:33:01.712Z",
+  "root": "http://localhost:3000",
+  "simulated": true,
+  "checks": [
+    {
+      "name": "non-operator-api-and-page-denied"
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "pdf",
+      "databaseCount": 7
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "docx",
+      "databaseCount": 7
+    },
+    {
+      "name": "preview-without-db-write",
+      "format": "txt",
+      "databaseCount": 7
+    },
+    {
+      "name": "review-and-save-to-db",
+      "count": 2,
+      "version": "test-MXTKDS7K"
+    },
+    {
+      "name": "duplicate-import-blocked",
+      "status": 409
+    },
+    {
+      "name": "mobile-no-overflow"
+    },
+    {
+      "name": "gemini-cites-imported-rule",
+      "caseId": "6497dff8-a850-4ca3-9ce7-526c3a47c19e",
+      "status": "ANSWERED",
+      "citations": 1
+    }
+  ],
+  "pageErrors": [],
+  "imported": [
+    {
+      "id": "50857d68-7328-4364-9af4-6680ceeb2cc5",
+      "code": "IMPORT-MXTKDS7K-1",
+      "version": "test-MXTKDS7K",
+      "text": "Điều 1. GIẢ LẬP\nMã nhận quà kiểm thử là SENVANG42."
+    },
+    {
+      "id": "da95688b-9f6f-4d1a-8f78-dcf9c341e05f",
+      "code": "IMPORT-MXTKDS7K-2",
+      "version": "test-MXTKDS7K",
+      "text": "Điều 2. GIẢ LẬP\nMỗi đội kiểm thử được nhận một huy hiệu."
+    }
+  ],
+  "caseId": "6497dff8-a850-4ca3-9ce7-526c3a47c19e",
+  "analysis": {
+    "status": "ANSWERED",
+    "error": null,
+    "citations": [
+      {
+        "quote": "Điều 1. GIẢ LẬP\nMã nhận quà kiểm thử là SENVANG42.",
+        "code": "IMPORT-MXTKDS7K-1",
+        "version": "test-MXTKDS7K"
+      }
+    ],
+    "answer": "Theo thể lệ kiểm thử, mã nhận quà kiểm thử là SENVANG42."
+  },
+  "passed": true
+}

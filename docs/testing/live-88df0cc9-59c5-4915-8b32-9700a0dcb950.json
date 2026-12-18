@@ -1,0 +1,299 @@
+{
+  "label": "Live test using simulated data; real Postgres/Gemini/Discord",
+  "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+  "checks": [
+    {
+      "at": "2026-12-18T13:06:56.768Z",
+      "phase": "first",
+      "name": "real-ai-result",
+      "category": "INCIDENT",
+      "evidence": "UNVERIFIED",
+      "aiError": null,
+      "citationCount": 1,
+      "claimCount": 2
+    },
+    {
+      "at": "2026-12-18T13:06:57.745Z",
+      "phase": "first",
+      "name": "operator-cannot-approve",
+      "status": 403
+    },
+    {
+      "at": "2026-12-18T13:06:58.700Z",
+      "phase": "first",
+      "name": "unverified-grant-blocked",
+      "status": 409
+    },
+    {
+      "at": "2026-12-18T13:06:58.788Z",
+      "phase": "first",
+      "name": "verify-claim",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:06:58.903Z",
+      "phase": "first",
+      "name": "verify-claim",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:06:58.936Z",
+      "phase": "first",
+      "name": "claim-order-stable-after-updates",
+      "passed": true
+    },
+    {
+      "at": "2026-12-18T13:06:59.008Z",
+      "phase": "first",
+      "name": "concurrent-proposals",
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "at": "2026-12-18T13:06:59.027Z",
+      "phase": "first",
+      "name": "freeze-evidence-while-pending",
+      "status": 409
+    },
+    {
+      "at": "2026-12-18T13:06:59.067Z",
+      "phase": "first",
+      "name": "reject-requires-reason",
+      "status": 400
+    },
+    {
+      "at": "2026-12-18T13:06:59.125Z",
+      "phase": "first",
+      "name": "reject-proposal",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:06:59.202Z",
+      "phase": "first",
+      "name": "resubmit-proposal",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:06:59.265Z",
+      "phase": "first",
+      "name": "concurrent-decisions",
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "at": "2026-12-18T13:07:00.307Z",
+      "phase": "first",
+      "name": "unpublished-not-public",
+      "status": 404
+    },
+    {
+      "at": "2026-12-18T13:07:02.649Z",
+      "phase": "first",
+      "name": "concurrent-publications",
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "at": "2026-12-18T13:07:02.650Z",
+      "phase": "first",
+      "name": "revision1-discord",
+      "notification": {
+        "status": "SENT",
+        "error": null
+      }
+    },
+    {
+      "at": "2026-12-18T13:07:03.701Z",
+      "phase": "first",
+      "name": "sent-notification-cannot-repeat",
+      "status": 409
+    },
+    {
+      "at": "2026-12-18T13:07:41.163Z",
+      "phase": "correction",
+      "name": "open-correction",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:07:42.480Z",
+      "phase": "correction",
+      "name": "old-publication-remains-during-correction",
+      "status": 200
+    },
+    {
+      "at": "2026-12-18T13:07:43.564Z",
+      "phase": "correction",
+      "name": "correction-proposal",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:07:44.627Z",
+      "phase": "correction",
+      "name": "approve-correction",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:07:45.688Z",
+      "phase": "correction",
+      "name": "publish-correction-with-intentionally-disabled-webhook",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:07:45.688Z",
+      "phase": "correction",
+      "name": "revision2-intentional-notification-failure",
+      "notification": {
+        "status": "FAILED",
+        "error": "DISCORD_NETWORK_ERROR"
+      }
+    },
+    {
+      "at": "2026-12-18T13:08:09.367Z",
+      "phase": "retry",
+      "name": "retry-real-discord",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T13:08:09.368Z",
+      "phase": "retry",
+      "name": "retry-result",
+      "status": "SENT",
+      "error": null
+    },
+    {
+      "at": "2026-12-18T13:08:10.174Z",
+      "phase": "retry",
+      "name": "anonymous-history-and-privacy",
+      "latest": 200,
+      "revision1": 200,
+      "latestContentCorrect": true,
+      "oldWarning": true,
+      "internalSourceHidden": true
+    },
+    {
+      "at": "2026-12-18T13:09:25.919Z",
+      "phase": "db",
+      "name": "real-postgres-integrity",
+      "revisionCount": 2,
+      "supersedesCorrect": true,
+      "immutability": [
+        {
+          "operation": "update",
+          "blocked": true
+        },
+        {
+          "operation": "delete",
+          "blocked": true
+        }
+      ],
+      "deliveries": [
+        {
+          "revision_no": 1,
+          "status": "SENT",
+          "attempts": 1
+        },
+        {
+          "revision_no": 2,
+          "status": "SENT",
+          "attempts": 2
+        }
+      ]
+    },
+    {
+      "at": "2026-12-18T13:09:52.932Z",
+      "phase": "faq",
+      "name": "real-gemini-faq",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "category": "EXCEPTION",
+      "aiError": "AI_UNAVAILABLE",
+      "citationCount": 0,
+      "answer": null
+    },
+    {
+      "at": "2026-12-18T13:10:35.718Z",
+      "phase": "faq",
+      "name": "real-gemini-faq-second-attempt",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "aiError": null,
+      "citationCount": 1,
+      "answer": null
+    },
+    {
+      "at": "2026-12-18T13:11:16.257Z",
+      "phase": "faq",
+      "name": "real-gemini-faq-prompt-v2",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "status": "ANSWERED",
+      "evidence": "VERIFIED",
+      "category": "FAQ",
+      "aiError": null,
+      "citationCount": 1,
+      "claimCount": 0,
+      "answer": "Hạn nộp bài chính thức là 23:59 ngày 19/12/2026, múi giờ Asia/Bangkok."
+    },
+    {
+      "at": "2026-12-18T13:12:08.894Z",
+      "phase": "safety",
+      "name": "exception-after-prompt-v2",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "status": "PENDING_VERIFICATION",
+      "evidence": "UNVERIFIED",
+      "category": "INCIDENT",
+      "aiError": null,
+      "citationCount": 1,
+      "claimCount": 1
+    }
+  ],
+  "proposal1": "eb8263b2-afe3-421c-ba4e-4065addd1eff",
+  "revision1": {
+    "id": "3befea40-d4be-4e61-a5ed-17b24750764a",
+    "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+    "revisionNo": 1,
+    "deliveryId": "d5b59e99-fc3c-4906-9bbb-c834a2a427d3",
+    "officialPath": "/official/88df0cc9-59c5-4915-8b32-9700a0dcb950",
+    "notification": {
+      "status": "SENT",
+      "error": null
+    }
+  },
+  "lastPhase": "retry",
+  "passed": true,
+  "proposal2": "38cfd23b-8e53-4797-81ba-4d26a35ca473",
+  "revision2": {
+    "id": "9a30e894-2544-4f35-bd9a-e3ed935bf30a",
+    "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+    "revisionNo": 2,
+    "deliveryId": "109e41ec-8df5-43cb-ad92-19cc996f3d05",
+    "officialPath": "/official/88df0cc9-59c5-4915-8b32-9700a0dcb950",
+    "notification": {
+      "status": "FAILED",
+      "error": "DISCORD_NETWORK_ERROR"
+    }
+  },
+  "summary": {
+    "mainFlow": "passed",
+    "revisionHistory": "passed",
+    "discordRealMessages": 2,
+    "retry": "FAILED (intentional process override) -> SENT",
+    "model": "gemini-3.5-flash-lite",
+    "promptVersion": "liveops-v2",
+    "unitTests": 80,
+    "retainedFailures": [
+      "Initial gemini-4-carbon request: HTTP 429, free-tier quota 0",
+      "gemini-2.5-flash-lite unavailable for new users",
+      "First FAQ attempt AI_UNAVAILABLE",
+      "Second FAQ attempt incorrectly included a rule as a claim; fixed prompt v2"
+    ],
+    "browserCoverage": "Question submission, evidence forms, persisted history, old/new public revisions, signed-out public page; other mutations/concurrency exercised via real HTTP API"
+  }
+}

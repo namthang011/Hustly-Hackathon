@@ -1,0 +1,126 @@
+{
+  "label": "Live test using simulated data; real Postgres/Gemini/Discord",
+  "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+  "checks": [
+    {
+      "at": "2026-12-18T19:21:49.439Z",
+      "phase": "first",
+      "name": "real-ai-result",
+      "category": "INCIDENT",
+      "evidence": "UNVERIFIED",
+      "aiError": null,
+      "citationCount": 1,
+      "claimCount": 1
+    },
+    {
+      "at": "2026-12-18T19:21:49.461Z",
+      "phase": "first",
+      "name": "operator-cannot-approve",
+      "status": 403
+    },
+    {
+      "at": "2026-12-18T19:21:50.286Z",
+      "phase": "first",
+      "name": "unverified-grant-blocked",
+      "status": 409
+    },
+    {
+      "at": "2026-12-18T19:21:50.315Z",
+      "phase": "first",
+      "name": "verify-claim",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T19:21:50.348Z",
+      "phase": "first",
+      "name": "claim-order-stable-after-updates",
+      "passed": true
+    },
+    {
+      "at": "2026-12-18T19:21:50.404Z",
+      "phase": "first",
+      "name": "concurrent-proposals",
+      "statuses": [
+        409,
+        201
+      ]
+    },
+    {
+      "at": "2026-12-18T19:21:50.425Z",
+      "phase": "first",
+      "name": "freeze-evidence-while-pending",
+      "status": 409
+    },
+    {
+      "at": "2026-12-18T19:21:50.451Z",
+      "phase": "first",
+      "name": "reject-requires-reason",
+      "status": 400
+    },
+    {
+      "at": "2026-12-18T19:21:50.488Z",
+      "phase": "first",
+      "name": "reject-proposal",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T19:21:50.547Z",
+      "phase": "first",
+      "name": "resubmit-proposal",
+      "status": 201
+    },
+    {
+      "at": "2026-12-18T19:21:50.581Z",
+      "phase": "first",
+      "name": "concurrent-decisions",
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "at": "2026-12-18T19:21:50.642Z",
+      "phase": "first",
+      "name": "unpublished-not-public",
+      "status": 404
+    },
+    {
+      "at": "2026-12-18T19:21:52.032Z",
+      "phase": "first",
+      "name": "concurrent-publications",
+      "statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "at": "2026-12-18T19:21:52.032Z",
+      "phase": "first",
+      "name": "revision1-discord",
+      "notification": {
+        "status": "SENT",
+        "error": null
+      }
+    },
+    {
+      "at": "2026-12-18T19:21:52.784Z",
+      "phase": "first",
+      "name": "sent-notification-cannot-repeat",
+      "status": 409
+    }
+  ],
+  "proposal1": "0707adc9-35cc-4688-97a1-9982d13b3889",
+  "revision1": {
+    "id": "ef89a25a-471c-4040-9bdc-97517cb879cf",
+    "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+    "revisionNo": 1,
+    "deliveryId": "ce23658b-d71b-42d0-a423-bba3d978df1e",
+    "officialPath": "/official/c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+    "notification": {
+      "status": "SENT",
+      "error": null
+    }
+  },
+  "lastPhase": "first",
+  "passed": true
+}

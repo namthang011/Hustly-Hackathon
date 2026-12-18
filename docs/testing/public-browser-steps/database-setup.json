@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-18T21:03:43.218Z",
+  "provider": "Neon",
+  "region": "Singapore",
+  "plan": "Free",
+  "counts": {
+    "users": 3,
+    "clauses": 7,
+    "tables": 11,
+    "immutable_trigger": 1
+  }
+}

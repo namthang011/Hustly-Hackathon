@@ -1,0 +1,487 @@
+{
+  "at": "2026-12-18T19:36:14.684Z",
+  "passed": true,
+  "scope": "Read-only HTTP; existing cases and three password accounts; no visual browser check",
+  "checks": [
+    {
+      "username": "participant",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "tracking",
+      "status": 200
+    },
+    {
+      "username": "participant",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "result",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "proposal",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "operator",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c716a96f-b97f-48e9-a77b-d20b77f9aad6",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "707dbef4-826d-41a4-804e-bfb6cd3d8e5d",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "18d26984-e2ad-4c70-bf8e-468b0dd8dc1f",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "39097f44-d2c4-4588-a12b-69cefc952735",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "dcd55184-856c-4d04-b3e7-ed901d0b8ba7",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "c47ef003-d516-4d06-a26a-1404fc939a0d",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "88df0cc9-59c5-4915-8b32-9700a0dcb950",
+      "step": "delivery",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "evidence",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "review",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "publication",
+      "status": 200
+    },
+    {
+      "username": "approver",
+      "caseId": "035f60da-ffba-434c-9d12-a49866290533",
+      "step": "delivery",
+      "status": 200
+    }
+  ]
+}

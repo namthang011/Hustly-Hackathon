@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-18T22:36:08.902Z",
+  "root": "https://hustly-liveops-demo.vercel.app",
+  "simulated": true,
+  "checks": [
+    {
+      "name": "non-operator-api-and-page-denied"
+    }
+  ],
+  "pageErrors": [],
+  "passed": false,
+  "failure": "locator.waitFor: Timeout 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[name=\"version\"]') to be visible\u001b[22m\n"
+}

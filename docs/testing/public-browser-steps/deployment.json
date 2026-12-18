@@ -1,0 +1,15 @@
+{
+  "provider": "Vercel",
+  "project": "hustly-liveops-demo",
+  "projectId": "prj_HZwmDG1OhSCdjlj2166TvPHyaqAe",
+  "deploymentId": "dpl_2LgsoMM72fgysnirAmc2Sf9WFcZE",
+  "productionUrl": "https://hustly-liveops-demo.vercel.app",
+  "deploymentUrl": "https://hustly-liveops-demo-cum8sotqf-thangnguyens-projects-17556ab7.vercel.app",
+  "state": "READY",
+  "region": "sin1",
+  "database": { "provider": "Neon", "resource": "hustly-liveops-demo-db", "plan": "free_v3", "region": "sin1" },
+  "anonymousProductionPages": ["/", "/participant/login", "/operator/login", "/approver/login"],
+  "anonymousHttpStatus": 200,
+  "localEnvironmentPreserved": true,
+  "gitCommitOrPush": false
+}

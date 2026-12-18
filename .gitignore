@@ -1,18 +1,31 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Dependencies and generated outputs
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+*.log
 
-# Other files and folders
+# Credentials and local service links
+.env*
+!.env.example
+demo-accounts.local.md
+.vercel/
+
+# Private references and historical local tools
+.local-archive/
+.local-reference/
+/HACK@HUSTLY-Booklet.pdf
+
+# Publish only the reviewed screenshot set; new captures stay local by default
+docs/testing/**/*.png
+!docs/testing/booklet/judging-fixed.png
+!docs/testing/public-browser-steps/navigation-approver-390.png
+!docs/testing/public-browser-steps/navigation-operator-1440.png
+!docs/testing/public-browser-steps/approver-discord.png
+!docs/testing/rule-import/MXTKKTRJ-review.png
+!docs/testing/rule-import/MXTKKTRJ-mobile.png
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
 .settings/
-
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
-
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.

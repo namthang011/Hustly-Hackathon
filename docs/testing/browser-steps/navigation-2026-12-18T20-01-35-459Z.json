@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-18T20:01:35.459Z",
+  "caseId": "9b666723-c337-4e2a-95dd-261e84985c6d",
+  "readOnly": true,
+  "checks": [
+    {
+      "role": "participant",
+      "step": "tracking",
+      "width": 390,
+      "activeVisible": true
+    }
+  ],
+  "passed": false,
+  "failure": "participant/result at 390px: active step clipped"
+}

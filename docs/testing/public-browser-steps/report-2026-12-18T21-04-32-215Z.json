@@ -1,0 +1,215 @@
+{
+  "at": "2026-12-18T21:04:32.215Z",
+  "root": "https://hustly-liveops-demo.vercel.app",
+  "browser": "Microsoft Edge headless",
+  "simulated": true,
+  "checks": [
+    {
+      "name": "password-login-ui",
+      "role": "participant"
+    },
+    {
+      "name": "password-login-ui",
+      "role": "operator"
+    },
+    {
+      "name": "password-login-ui",
+      "role": "approver"
+    },
+    {
+      "name": "real-ai-analysis",
+      "category": "INCIDENT",
+      "evidence": "UNVERIFIED",
+      "aiError": null,
+      "citations": 1,
+      "claims": 1
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/tracking",
+      "step": "tracking",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/result",
+      "step": "result",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/tracking",
+      "step": "tracking",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/evidence",
+      "step": "evidence",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/proposal",
+      "step": "proposal",
+      "overflow": false
+    },
+    {
+      "name": "proposal-disabled-before-verification"
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/evidence",
+      "step": "evidence",
+      "overflow": false
+    },
+    {
+      "name": "verification-ui",
+      "count": 1
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/proposal",
+      "step": "proposal",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/review",
+      "step": "review",
+      "overflow": false
+    },
+    {
+      "name": "proposal-submit-auto-next"
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/evidence",
+      "step": "evidence",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/review",
+      "step": "review",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/evidence",
+      "step": "evidence",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/review",
+      "step": "review",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/publication",
+      "step": "publication",
+      "overflow": false
+    },
+    {
+      "name": "approve-auto-next"
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/delivery",
+      "step": "delivery",
+      "overflow": false
+    },
+    {
+      "name": "publish-auto-next-and-discord",
+      "status": "SENT"
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/publication",
+      "step": "publication",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/delivery",
+      "step": "delivery",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/publication",
+      "step": "publication",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/result",
+      "step": "result",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/tracking",
+      "step": "tracking",
+      "overflow": false
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/result",
+      "step": "result",
+      "overflow": false
+    },
+    {
+      "name": "participant-opens-public-decision"
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/participant/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/result",
+      "step": "result",
+      "overflow": false
+    },
+    {
+      "name": "mobile-progress",
+      "role": "participant",
+      "width": 390
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/operator/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/publication",
+      "step": "publication",
+      "overflow": false
+    },
+    {
+      "name": "mobile-progress",
+      "role": "operator",
+      "width": 390
+    },
+    {
+      "name": "screen-and-progress",
+      "path": "/approver/cases/170b61ea-ef8f-4222-976d-ad7da8d0107e/delivery",
+      "step": "delivery",
+      "overflow": false
+    },
+    {
+      "name": "mobile-progress",
+      "role": "approver",
+      "width": 390
+    }
+  ],
+  "errors": [],
+  "caseId": "170b61ea-ef8f-4222-976d-ad7da8d0107e",
+  "publication": {
+    "id": "5d0bf0b1-30bc-48cb-8559-55d969df4d7c",
+    "caseId": "170b61ea-ef8f-4222-976d-ad7da8d0107e",
+    "revisionNo": 1,
+    "deliveryId": "9fb46ae8-0c8e-4eb9-b46d-ff58dc9a9108",
+    "officialPath": "/official/170b61ea-ef8f-4222-976d-ad7da8d0107e",
+    "notification": {
+      "status": "SENT",
+      "error": null
+    }
+  },
+  "passed": true
+}

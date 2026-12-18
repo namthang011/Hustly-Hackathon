@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-18T13:19:05.993Z",
+  "sendStatus": 200,
+  "readStatus": 200,
+  "messageId": "1583473683500896297",
+  "channelId": "1433890723840917575",
+  "guildId": "1433890723220164630",
+  "author": "Captain Hook",
+  "confirmedContent": "[KIỂM TRA KẾT NỐI HUSTLY LIVEOPS] Đây là tin chẩn đoán gửi thật từ ứng dụng local. Không phải quyết định cuộc thi. Nếu thấy tin này thì webhook đã vào đúng kênh.",
+  "messageLink": "https://discord.com/channels/1433890723220164630/1433890723840917575/1583473683500896297"
+}

@@ -1,0 +1,30 @@
+import type { Role } from "./authority";
+export const portals: Record<
+  Role,
+  { path: string; label: string; description: string; username: string }
+> = {
+  PARTICIPANT: {
+    path: "/participant",
+    label: "Thí sinh",
+    description: "Gửi câu hỏi và theo dõi ca của bạn",
+    username: "participant",
+  },
+  OPERATOR: {
+    path: "/operator",
+    label: "BTC Operator",
+    description: "Xác minh bằng chứng và gửi đề xuất",
+    username: "operator",
+  },
+  APPROVER: {
+    path: "/approver",
+    label: "BTC Approver",
+    description: "Duyệt đề xuất, phát hành và theo dõi thông báo",
+    username: "approver",
+  },
+};
+export function portalHome(role: Role) {
+  return portals[role].path;
+}
+export function portalCase(role: Role, id: string) {
+  return `${portalHome(role)}/cases/${encodeURIComponent(id)}`;
+}

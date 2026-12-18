@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-18T23:00:43.100Z",
+  "checks": [
+    {
+      "key": "judging",
+      "attempt": 1,
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "sourceId": "s108"
+          },
+          {
+            "sourceId": "s119"
+          }
+        ],
+        "draft": "Theo tiêu chí chấm trong booklet HACK@HUSTLY 2026, Tính thực tế chiếm 25% và Prototype & AI chiếm 10%."
+      },
+      "quotes": [
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Tính thực tế \t25%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Prototype & AI \t10%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    },
+    {
+      "key": "judging",
+      "attempt": 2,
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "sourceId": "s108"
+          },
+          {
+            "sourceId": "s119"
+          }
+        ],
+        "draft": "Theo tiêu chí chấm trong booklet HACK@HUSTLY 2026, tiêu chí Tính thực tế chiếm 25% và Prototype & AI chiếm 10%."
+      },
+      "quotes": [
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Tính thực tế \t25%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Prototype & AI \t10%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    },
+    {
+      "key": "judging",
+      "attempt": 3,
+      "raw": {
+        "category": "FAQ",
+        "evidence": "VERIFIED",
+        "relevant": true,
+        "claims": [],
+        "citations": [
+          {
+            "sourceId": "s108"
+          },
+          {
+            "sourceId": "s119"
+          }
+        ],
+        "draft": "Theo tiêu chí chấm trong booklet HACK@HUSTLY 2026, Tính thực tế chiếm 25% và Prototype & AI chiếm 10%."
+      },
+      "quotes": [
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Tính thực tế \t25%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        },
+        {
+          "clauseId": "a972638f-88d8-4b96-b691-f0df3cb3c5f6",
+          "quote": "Prototype & AI \t10%",
+          "code": "HUSTLY-BOOKLET-P08",
+          "exact": true,
+          "whitespaceEquivalent": true
+        }
+      ],
+      "sanitizedStatus": "ANSWERED",
+      "sanitizedError": null
+    }
+  ]
+}

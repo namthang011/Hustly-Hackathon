@@ -1,0 +1,24 @@
+{
+  "scope": "README and operator/developer instructions; documentation-only changes",
+  "files": ["README.md", "docs/DEMO.md", "docs/LOCAL_SETUP.md", "docs/DEPLOYMENT.md"],
+  "checks": {
+    "localMarkdownLinks": 33,
+    "missingLocalTargets": 0,
+    "unclosedCodeFences": 0,
+    "demoPasswordsInReviewedDocuments": 0,
+    "publicRoutes": {
+      "/": 200,
+      "/participant/login": 200,
+      "/operator/login": 200,
+      "/approver/login": 200,
+      "/official/170b61ea-ef8f-4222-976d-ad7da8d0107e": 200
+    },
+    "unitTestsPassed": 95,
+    "typecheck": "passed",
+    "lint": "passed",
+    "diffCheck": "passed"
+  },
+  "notPerformed": ["Fresh-machine setup", "New deployment", "Gemini calls", "Discord sends"],
+  "sourceReferences": ["package.json", ".env.example", "scripts/setup-demo-accounts.mjs", "scripts/prepare-public-demo.mjs", "src/server/discord.ts", "src/components/workflow-panel.tsx", "src/components/publication-panel.tsx"],
+  "passed": true
+}

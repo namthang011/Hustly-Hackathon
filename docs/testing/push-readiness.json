@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-18T23:27:10.828Z",
+  "candidatesScanned": 178,
+  "ignoredPrivatePaths": [
+    ".env.local",
+    ".env.production.local",
+    "demo-accounts.local.md",
+    ".vercel/project.json",
+    ".local-reference/HACK@HUSTLY-Booklet.pdf",
+    ".local-archive/cleanup-moves.json"
+  ],
+  "findings": [],
+  "deletedTrackedFiles": [],
+  "passed": true,
+  "scope": "Current working-tree Git candidates and known local secret values; not a certification of old Git history or unknown secrets."
+}

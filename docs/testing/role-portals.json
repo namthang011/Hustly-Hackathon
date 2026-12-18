@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-18T23:17:14.312Z",
+  "scope": "Real local login and pages; no AI calls, notifications, or business data mutations",
+  "passed": true,
+  "checks": [
+    {
+      "name": "old-userId-login-blocked",
+      "status": 400
+    },
+    {
+      "name": "wrong-password-blocked",
+      "status": 401
+    },
+    {
+      "name": "role-portal",
+      "role": "PARTICIPANT",
+      "login": 200,
+      "ownPortal": 200,
+      "otherPortalsRedirected": true,
+      "wrongPortalLogin": 403,
+      "legacyRedirect": true,
+      "caseCount": 10
+    },
+    {
+      "name": "role-portal",
+      "role": "OPERATOR",
+      "login": 200,
+      "ownPortal": 200,
+      "otherPortalsRedirected": true,
+      "wrongPortalLogin": 403,
+      "legacyRedirect": true,
+      "caseCount": 10
+    },
+    {
+      "name": "role-portal",
+      "role": "APPROVER",
+      "login": 200,
+      "ownPortal": 200,
+      "otherPortalsRedirected": true,
+      "wrongPortalLogin": 403,
+      "legacyRedirect": true,
+      "caseCount": 10
+    },
+    {
+      "name": "public-decision-still-anonymous",
+      "status": 200,
+      "caseId": "9b666723-c337-4e2a-95dd-261e84985c6d"
+    }
+  ]
+}

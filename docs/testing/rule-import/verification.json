@@ -1,0 +1,29 @@
+{
+  "feature": "Operator rule file preview, review and database import",
+  "productionUrl": "https://hustly-liveops-demo.vercel.app/operator/rules",
+  "deploymentId": "dpl_A8G59sPtRpxLPhCXZrGjDuG9arUe",
+  "deploymentState": "READY",
+  "localReport": "MXTKDS7K.json",
+  "failedPublicReport": "MXTKHSNA.json",
+  "publicReport": "MXTKKTRJ.json",
+  "publicPdfFailure": "Vercel file tracing omitted @napi-rs/canvas runtime assets; explicitly included native dependencies and PDF worker, redeployed, then all format previews passed",
+  "checks": {
+    "unitTestsPassed": 111,
+    "typecheck": "passed",
+    "lint": "passed",
+    "localBuild": "passed",
+    "productionBuild": "passed",
+    "productionDependencyAudit": "0 vulnerabilities",
+    "formatsOnPublicBrowser": ["PDF", "DOCX", "Markdown", "TXT"],
+    "previewDoesNotWriteDatabase": true,
+    "operatorReviewBeforeSave": true,
+    "nonOperatorBlocked": true,
+    "duplicateImportBlocked": true,
+    "geminiAnswerCitesNewlyImportedRule": true,
+    "mobile390NoOverflow": true,
+    "databaseSchemaChanged": false,
+    "discordNotificationsSent": 0
+  },
+  "limits": "3 MiB upload, 100000 extracted characters, 100 clauses/import, 8000 characters/clause; no OCR, no original file storage, no replacement of existing clauses",
+  "passed": true
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "Prepare the current checkout for review and a later commit/push",
+  "removedRuntimeFiles": [
+    "src/components/flow-preview.tsx",
+    "src/domain/case-state.ts"
+  ],
+  "removedUnusedCssSelectors": 46,
+  "cssLinesBefore": 1250,
+  "cssLinesAfter": 1049,
+  "archivedLocally": {
+    "obsoleteScripts": 5,
+    "duplicateScreenshots": 36,
+    "originalBookletWithSharedCredentials": 1
+  },
+  "retainedScreenshots": 6,
+  "historicalJsonReportsPreserved": true,
+  "tests": {
+    "passed": 120,
+    "removed": 2,
+    "removalReason": "Tests only exercised unused state helper functions, not runtime workflow services"
+  },
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "build": "passed",
+    "knipUnusedFilesExportsDependencies": "passed",
+    "localRolePasswordLogins": 3,
+    "localBrowserNavigationChecks": 30,
+    "databaseResetOrDeletion": false,
+    "aiCalls": 0,
+    "discordSends": 0,
+    "productionRedeployed": false,
+    "gitStaged": false,
+    "gitCommitted": false,
+    "gitPushed": false
+  },
+  "security": "Working-tree candidate scan in push-readiness.json. Original booklet removed from the current tree and preserved privately; old Git history was not rewritten.",
+  "passed": true,
+  "markdownCleanup": {
+    "filesBefore": 10,
+    "filesAfter": 7,
+    "linesBefore": 1425,
+    "linesAfter": 537,
+    "backup": ".local-archive/markdown-before-trim/",
+    "merged": [
+      "docs/RULE_IMPORT.md into docs/DEMO.md",
+      "docs/PUSH_CHECKLIST.md into docs/DEPLOYMENT.md"
+    ],
+    "archived": [
+      "docs/research/hustlyspace-testcompetition-flow.md"
+    ],
+    "preserved": [
+      "agent.md",
+      "AGENTS.md",
+      "tests/fixtures/rules-test.md",
+      "all JSON evidence including failed runs"
+    ],
+    "validation": {
+      "markdownFilesChecked": 10,
+      "brokenLocalLinks": 0,
+      "unclosedCodeFences": 0,
+      "testsPassed": 120,
+      "typecheck": "passed",
+      "lint": "passed",
+      "gitDiffCheck": "passed",
+      "pushScanFindings": 0
+    },
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  }
+}

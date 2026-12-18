@@ -1,0 +1,75 @@
+{
+  "scope": "Static token pairs, not a complete browser accessibility audit",
+  "checks": [
+    {
+      "theme": "dark",
+      "name": "body",
+      "ratio": 16.47,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "name": "muted",
+      "ratio": 8.3,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "name": "secondary-label",
+      "ratio": 4.91,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "name": "primary-button",
+      "ratio": 7.69,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "name": "control-boundary",
+      "ratio": 3.69,
+      "minimum": 3,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "name": "body",
+      "ratio": 14.37,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "name": "muted",
+      "ratio": 6.88,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "name": "secondary-label",
+      "ratio": 4.65,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "name": "primary-button",
+      "ratio": 5.58,
+      "minimum": 4.5,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "name": "control-boundary",
+      "ratio": 3.62,
+      "minimum": 3,
+      "passed": true
+    }
+  ]
+}

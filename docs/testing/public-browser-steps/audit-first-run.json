@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-18T21:05:38.514Z",
+  "root": "https://hustly-liveops-demo.vercel.app",
+  "caseId": "170b61ea-ef8f-4222-976d-ad7da8d0107e",
+  "checks": [
+    {
+      "name": "cloud-db-three-actors-and-sent",
+      "status": "SENT",
+      "attempts": 1
+    },
+    {
+      "name": "participant-cannot-verify",
+      "status": 403
+    },
+    {
+      "name": "operator-cannot-approve",
+      "status": 403
+    },
+    {
+      "name": "operator-cannot-publish",
+      "status": 403
+    },
+    {
+      "name": "approval-requires-reason",
+      "status": 400
+    },
+    {
+      "name": "publication-not-duplicated",
+      "status": 409
+    },
+    {
+      "name": "sent-notification-not-repeated",
+      "status": 409
+    },
+    {
+      "name": "anonymous-cannot-submit",
+      "status": 401
+    },
+    {
+      "name": "anonymous-public-decision-and-cloud-discord-url",
+      "url": "https://hustly-liveops-demo.vercel.app/official/170b61ea-ef8f-4222-976d-ad7da8d0107e?revision=1",
+      "status": 200
+    }
+  ],
+  "databaseAudit": {
+    "participant_id": "10000000-0000-4000-8000-000000000001",
+    "operator_id": "10000000-0000-4000-8000-000000000002",
+    "approver_id": "10000000-0000-4000-8000-000000000003",
+    "reason": "GIẢ LẬP: đồng ý đề xuất dựa trên xác minh và điều khoản mẫu, chỉ cho ca demo.",
+    "revision_no": 1,
+    "content": "[TEST UI — GIẢ LẬP] Chấp thuận nộp muộn 2 phút trong ca demo; không áp dụng cho sự cố thật.",
+    "status": "SENT",
+    "attempts": 1,
+    "sent_at": "2026-12-18T21:04:49.628Z",
+    "proposal_id": "d51c727c-2795-4123-a966-b822ec7981a8"
+  },
+  "discordOfficialUrl": "https://hustly-liveops-demo.vercel.app/official/170b61ea-ef8f-4222-976d-ad7da8d0107e?revision=1",
+  "discordVerification": "Production APP_URL + revision link construction and Discord SENT; message body not read back",
+  "passed": false,
+  "failure": "Invalid URL"
+}
