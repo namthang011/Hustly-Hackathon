@@ -31,6 +31,14 @@ export const registerAccountSchema = z.object({
   }),
 });
 
+export const demoQuickLoginSchema = z.object({
+  role: z.enum(["PARTICIPANT", "OPERATOR", "APPROVER"]),
+});
+
 export function isRegistrationEnabled(env: NodeJS.ProcessEnv = process.env) {
   return env.ALLOW_TEST_ACCOUNT_REGISTRATION !== "false";
+}
+
+export function isDemoQuickLoginEnabled(env: NodeJS.ProcessEnv = process.env) {
+  return env.ALLOW_DEMO_QUICK_LOGIN !== "false";
 }

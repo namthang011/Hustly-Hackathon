@@ -304,7 +304,21 @@ async function main() {
   const customCookie = await login(customUsername, customPassword);
   assert.equal((await apiJson("GET", "/api/rules", { cookie: customCookie })).status, 200);
   assert.equal((await apiJson("POST", `/api/proposals/${FAKE_UUID}/publish`, { cookie: customCookie, body: {} })).status, 403);
-  console.log("PASS [12/12]: Self-service test account registration, re-login, and RBAC verified");
+
+  // 1-click demo quick-login returns signed session cookie with enforced RBAC
+  const quickRes = await fetch(`${BASE_URL}/api/auth/demo`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: BASE_URL },
+    body: JSON.stringify({ role: "APPROVER" }),
+  });
+  assert.equal(quickRes.status, 200, `Expected 200 on 1-click demo login, got ${quickRes.status}`);
+  const quickCookie = quickRes.headers
+    .getSetCookie()
+    .map((c) => c.split(";")[0])
+    .find((c) => c.startsWith("liveops_session="));
+  assert.ok(quickCookie, "Missing session cookie on 1-click demo login");
+  assert.equal((await apiJson("POST", "/api/cases", { cookie: quickCookie, body: { question: "Approver không thể tạo ca thí sinh", consent: true } })).status, 403);
+  console.log("PASS [12/12]: Self-service registration, 1-click demo login, and RBAC verified");
 }
 
 main().catch((error) => {

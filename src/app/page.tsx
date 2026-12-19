@@ -1,42 +1,28 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUser } from "../server/auth/auth";
-import { portals, portalHome } from "../domain/portals";
-import { Icon } from "../components/layout/icon";
+import { portalHome } from "../domain/portals";
+import { isDemoQuickLoginEnabled } from "../domain/account";
+import { DemoRoleCards } from "../components/auth/demo-role-cards";
+
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const actor = await currentUser();
   if (actor) redirect(portalHome(actor.role));
+  const quickLoginEnabled = isDemoQuickLoginEnabled();
   return (
     <main className="landing compact-landing">
       <h1 className="detail-title">Chọn vai trò</h1>
-      <div className="role-grid">
-        {Object.entries(portals).map(([role, p]) => (
-          <Link className="role-card" key={p.path} href={`${p.path}/login`}>
-            <div className="role-card-top">
-              <span className="portal-icon">
-                <Icon
-                  name={
-                    role === "PARTICIPANT"
-                      ? "message"
-                      : role === "OPERATOR"
-                        ? "file"
-                        : "shield"
-                  }
-                  size={23}
-                />
-              </span>
-            </div>
-            <strong>{p.label}</strong>
-            <p>{p.description}</p>
-            <span className="card-action">
-              Đăng nhập <Icon name="arrow" size={17} />
-            </span>
-          </Link>
-        ))}
-      </div>
       <p className="muted">
-        Chưa có mật khẩu demo?{" "}
-        <Link href="/register">Tự tạo tài khoản test mới →</Link>
+        {quickLoginEnabled
+          ? "Nhấn trực tiếp vào vai trò bên dưới để vào thẳng bản demo không cần nhập mật khẩu."
+          : "Chọn vai trò để mở màn hình đăng nhập tương ứng."}
+      </p>
+      <DemoRoleCards quickLoginEnabled={quickLoginEnabled} />
+      <p className="muted">
+        Hoặc <Link href="/login">đăng nhập bằng mật khẩu</Link> ·{" "}
+        <Link href="/register">tự tạo tài khoản test mới →</Link>
       </p>
     </main>
   );
