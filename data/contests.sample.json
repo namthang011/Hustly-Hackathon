@@ -1,0 +1,66 @@
+{
+  "label": "Danh mục cuộc thi công khai trên hustly.space (bấm vào ảnh hoặc nút để mở thẳng Pool cuộc thi)",
+  "source": "hustlyspace.com/competition/*/pool",
+  "contests": [
+    {
+      "slug": "vietnam-ai-innovation-2026",
+      "name": "VIETNAM AI INNOVATION CHALLENGE 2026",
+      "category": "Hackathon · AI-Native",
+      "organizer": "hustly.space · Cộng đồng AI Việt Nam",
+      "status": "Đang cập nhật",
+      "deadline": "23:59 ngày 19/12/2026 (mẫu demo)",
+      "teamSize": "2–3 thành viên",
+      "summary": "Hackathon 100% AI-native quy mô lớn tại Việt Nam, quy tụ 1.500–2.000 lập trình viên và nhà xây dựng sản phẩm AI.",
+      "sourceUrl": "https://www.hustlyspace.com/competition/dfb412c1-ec5a-4fa9-a50f-fb537e3d22ce/pool",
+      "imageUrl": "/images/vietnam-ai-cover.svg",
+      "dataOrigin": "Pool cuộc thi công khai hustlyspace.com/competition/dfb412c1-ec5a-4fa9-a50f-fb537e3d22ce/pool",
+      "faqQuestion": "Hạn nộp bài chính thức là khi nào và một đội có tối đa mấy thành viên?",
+      "sampleQuestion": "[GIẢ LẬP] Em nộp bài muộn 2 phút do lỗi hệ thống lúc 23:58 ngày 19/12/2026, có được tính không?"
+    },
+    {
+      "slug": "fire-business-case-2026",
+      "name": "F.I.R.E BUSINESS CASE COMPETITION 2026",
+      "category": "Business Case Competition",
+      "organizer": "hustly.space · F.I.R.E 2026",
+      "status": "Đang mở",
+      "deadline": "22:00 ngày 28/12/2026 (mẫu demo)",
+      "teamSize": "2–3 thành viên",
+      "summary": "Cuộc thi giải quyết tình huống kinh doanh thực tế, tạo cơ hội cho sinh viên vận dụng tư duy chiến lược và phân tích dữ liệu.",
+      "sourceUrl": "https://www.hustlyspace.com/competition/c4277c38-ccec-4243-8a12-f34a51568580/pool",
+      "imageUrl": "https://files.hustlyspace.com/uploads/image_mwag27g401bc-images__17_.jpg",
+      "dataOrigin": "Pool cuộc thi công khai hustlyspace.com/competition/c4277c38-ccec-4243-8a12-f34a51568580/pool",
+      "faqQuestion": "Một đội thi được có từ mấy đến mấy thành viên theo quy định?",
+      "sampleQuestion": "[GIẢ LẬP] Bạn em bị ốm, cho đội em đổi thành viên sau hạn nộp được không?"
+    },
+    {
+      "slug": "seee-iec-game-challenge-2026",
+      "name": "SEEE x IEC Game Challenge 2026",
+      "category": "Game Development · Tech",
+      "organizer": "SEEE x IEC · hustly.space",
+      "status": "Đang mở",
+      "deadline": "21:00 ngày 05/01/2027 (mẫu demo)",
+      "teamSize": "2–3 thành viên",
+      "summary": "Cuộc thi phát triển trò chơi khuyến khích sinh viên nghiên cứu, sáng tạo và ứng dụng công nghệ mới.",
+      "sourceUrl": "https://www.hustlyspace.com/competition/ca7ab6f0-aa0a-44b7-b2e8-cab5be2b93cc/pool",
+      "imageUrl": "https://files.hustlyspace.com/uploads/competition-ca7ab6f0-seee-x-iec-game-challenge-2026.jpg",
+      "dataOrigin": "Pool cuộc thi công khai hustlyspace.com/competition/ca7ab6f0-aa0a-44b7-b2e8-cab5be2b93cc/pool",
+      "faqQuestion": "Hạn nộp bài chính thức là khi nào?",
+      "sampleQuestion": "[GIẢ LẬP] Hai mục ghi hai giờ hạn nộp phụ lục khác nhau (21:00 và 22:00), đội em theo mục nào?"
+    },
+    {
+      "slug": "vimcc-2026",
+      "name": "Vietnam International Moot Court Competition (VIMCC) 2026",
+      "category": "Moot Court · Legal",
+      "organizer": "VIMCC · hustly.space",
+      "status": "Đang mở",
+      "deadline": "23:59 ngày 10/01/2027 (mẫu demo)",
+      "teamSize": "2–3 thành viên",
+      "summary": "Cuộc thi phiên tòa giả định trọng tài thương mại quốc tế dành cho sinh viên luật và các bạn trẻ đam mê tranh biện.",
+      "sourceUrl": "https://www.hustlyspace.com/competition/b20e4fdb-1a3f-4219-a7ed-10ad3226ad8f/pool",
+      "imageUrl": "https://files.hustlyspace.com/uploads/competition-b20e4fdb-vietnam-international-moot-court-competition-vimcc.jpg",
+      "dataOrigin": "Pool cuộc thi công khai hustlyspace.com/competition/b20e4fdb-1a3f-4219-a7ed-10ad3226ad8f/pool",
+      "faqQuestion": "Ngoại lệ do sự cố hệ thống cần điều kiện gì để được chấp thuận?",
+      "sampleQuestion": "[GIẢ LẬP] Một mục cho sửa phụ lục sau khi nộp, mục khác cấm, đội em có sửa được không?"
+    }
+  ]
+}

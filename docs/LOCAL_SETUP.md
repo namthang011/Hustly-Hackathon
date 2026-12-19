@@ -57,6 +57,10 @@ Mở `.env.local` trong editor riêng. File đã tồn tại thì giữ nguyên 
 | `GEMINI_API_KEY` | Key Gemini do bạn tạo trong Google AI Studio; chỉ dùng dữ liệu công khai/giả lập. |
 | `GEMINI_MODEL` | Model có quyền truy cập/quota cho key. Bản demo đã kiểm chứng `gemini-3.5-flash-lite`; tính khả dụng phụ thuộc project. |
 | `DISCORD_WEBHOOK_URL` | Webhook của kênh text thử nghiệm trên Discord, dạng `https://discord.com/api/webhooks/ID/TOKEN`. |
+| `RESEND_API_KEY` | *(Tùy chọn)* API key từ [Resend](https://resend.com/api-keys) (dạng `re_...`) cho Agent điều phối tự gửi email thông báo khi Approver phát hành. |
+| `EMAIL_FROM` | *(Tùy chọn)* Địa chỉ người gửi; mặc định `Hustly LiveOps Demo <onboarding@resend.dev>` để test ngay không cần xác minh domain. |
+| `EMAIL_NOTIFY_TO` | *(Tùy chọn)* Danh sách email test nhận thông báo quyết định (cách nhau bởi dấu phẩy); chỉ dùng email nội bộ của đội thi. |
+| `EMAIL_BTC_TO` | *(Tùy chọn)* Danh sách email BTC nhận báo cáo thống kê từ Monitor Harness (`/monitor`); mặc định dùng lại `EMAIL_NOTIFY_TO` nếu để trống. |
 | `SESSION_SECRET` | Chuỗi ngẫu nhiên ít nhất 32 ký tự, giữ riêng cho môi trường này. |
 | `APP_URL` | `http://localhost:3000` khi chạy dev. Chỉ origin, không có đường dẫn/query/credential. |
 | `DEMO_PARTICIPANT_PASSWORD_HASH` | Để trống khi setup mới; script tạo tài khoản điền tự động. |

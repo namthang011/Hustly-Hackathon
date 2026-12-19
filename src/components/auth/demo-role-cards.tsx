@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Role } from "../../domain/authority";
-import { portals } from "../../domain/portals";
+import { portals, visibleLoginRoles } from "../../domain/portals";
 import { Icon } from "../layout/icon";
 
 async function enterDemoRole(role: Role) {
@@ -45,38 +45,12 @@ export function DemoRoleCards({
   return (
     <>
       <div className="role-grid">
-        {(Object.entries(portals) as [Role, (typeof portals)[Role]][]).map(
-          ([role, p]) => {
-            const iconName =
-              role === "PARTICIPANT"
-                ? "message"
-                : role === "OPERATOR"
-                  ? "file"
-                  : "shield";
-            if (!quickLoginEnabled) {
-              return (
-                <Link className="role-card" key={p.path} href={`${p.path}/login`}>
-                  <div className="role-card-top">
-                    <span className="portal-icon">
-                      <Icon name={iconName} size={23} />
-                    </span>
-                  </div>
-                  <strong>{p.label}</strong>
-                  <p>{p.description}</p>
-                  <span className="card-action">
-                    Đăng nhập <Icon name="arrow" size={17} />
-                  </span>
-                </Link>
-              );
-            }
+        {visibleLoginRoles.map((role) => {
+          const p = portals[role];
+          const iconName = role === "PARTICIPANT" ? "message" : "shield";
+          if (!quickLoginEnabled) {
             return (
-              <button
-                type="button"
-                className="role-card"
-                key={p.path}
-                disabled={busyRole !== null}
-                onClick={() => void handleQuickEnter(role)}
-              >
+              <Link className="role-card" key={p.path} href={`${p.path}/login`}>
                 <div className="role-card-top">
                   <span className="portal-icon">
                     <Icon name={iconName} size={23} />
@@ -85,15 +59,35 @@ export function DemoRoleCards({
                 <strong>{p.label}</strong>
                 <p>{p.description}</p>
                 <span className="card-action">
-                  {busyRole === role
-                    ? "Đang vào phiên demo…"
-                    : "Vào thẳng bản demo"}{" "}
-                  <Icon name="arrow" size={17} />
+                  Đăng nhập <Icon name="arrow" size={17} />
                 </span>
-              </button>
+              </Link>
             );
-          },
-        )}
+          }
+          return (
+            <button
+              type="button"
+              className="role-card"
+              key={p.path}
+              disabled={busyRole !== null}
+              onClick={() => void handleQuickEnter(role)}
+            >
+              <div className="role-card-top">
+                <span className="portal-icon">
+                  <Icon name={iconName} size={23} />
+                </span>
+              </div>
+              <strong>{p.label}</strong>
+              <p>{p.description}</p>
+              <span className="card-action">
+                {busyRole === role
+                  ? "Đang vào phiên demo…"
+                  : "Vào thẳng bản demo"}{" "}
+                <Icon name="arrow" size={17} />
+              </span>
+            </button>
+          );
+        })}
       </div>
       {error && (
         <p className="error" role="alert">

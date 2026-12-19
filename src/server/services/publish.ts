@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "../db/client";
 import {
   cases,
@@ -15,7 +15,10 @@ import {
   canRetryDelivery,
   officialPath,
 } from "../../domain/publication";
-import { sendDiscord } from "./discord";
+import {
+  dispatchNotificationChannel,
+  plannedNotificationChannels,
+} from "./notification-coordinator";
 import { HttpError } from "../http/http";
 function requireApprover(actor: Actor) {
   if (actor.role !== "APPROVER")
@@ -100,15 +103,20 @@ export async function publishProposal(
         supersedesId: previous?.id ?? null,
       })
       .returning();
-    const [delivery] = await tx
-      .insert(deliveries)
-      .values({
-        revisionId: revision.id,
-        channel: "DISCORD",
-        status: "PENDING",
-        attempts: 0,
-      })
-      .returning();
+    const channels = plannedNotificationChannels();
+    const createdDeliveries: { id: string; channel: string }[] = [];
+    for (const channel of channels) {
+      const [delivery] = await tx
+        .insert(deliveries)
+        .values({
+          revisionId: revision.id,
+          channel,
+          status: "PENDING",
+          attempts: 0,
+        })
+        .returning();
+      createdDeliveries.push({ id: delivery.id, channel });
+    }
     await tx
       .update(cases)
       .set({ status: "PUBLISHED" })
@@ -117,18 +125,48 @@ export async function publishProposal(
       id: revision.id,
       caseId: item.id,
       revisionNo: revision.revisionNo,
-      deliveryId: delivery.id,
+      deliveryId: createdDeliveries[0].id,
+      deliveries: createdDeliveries,
       officialPath: officialPath(item.id),
     };
   });
   // Publication is committed before any network call. An error can never undo it.
-  let notification: { status: string; error: string | null };
-  try {
-    notification = await deliverRevision(actor, result.deliveryId, {});
-  } catch {
-    notification = { status: "PENDING", error: "NOTIFICATION_NOT_CONFIRMED" };
+  const notifications: {
+    channel: string;
+    deliveryId: string;
+    status: string;
+    error: string | null;
+  }[] = [];
+  for (const item of result.deliveries) {
+    try {
+      const outcome = await deliverRevision(actor, item.id, {});
+      notifications.push({
+        channel: item.channel,
+        deliveryId: item.id,
+        ...outcome,
+      });
+    } catch {
+      notifications.push({
+        channel: item.channel,
+        deliveryId: item.id,
+        status: "PENDING",
+        error: "NOTIFICATION_NOT_CONFIRMED",
+      });
+    }
   }
-  return { ...result, notification };
+  const primary = notifications[0] ?? {
+    status: "PENDING",
+    error: "NOTIFICATION_NOT_CONFIRMED",
+  };
+  return {
+    id: result.id,
+    caseId: result.caseId,
+    revisionNo: result.revisionNo,
+    deliveryId: result.deliveryId,
+    officialPath: result.officialPath,
+    notification: { status: primary.status, error: primary.error },
+    notifications,
+  };
 }
 export async function deliverRevision(
   actor: Actor,
@@ -152,11 +190,20 @@ export async function deliverRevision(
       .from(publishedRevisions)
       .where(eq(publishedRevisions.id, delivery.revisionId));
     if (!revision) throw new HttpError(404, "Không tìm thấy bản đã phát hành.");
-    const result = await sendDiscord({
-      caseId: revision.caseId,
-      revisionNo: revision.revisionNo,
-      content: revision.content,
-    });
+    const parsedSnapshot = publicSnapshotSchema.safeParse(
+      revision.clauseSnapshot,
+    );
+    const result = await dispatchNotificationChannel(
+      delivery.channel ?? "DISCORD",
+      {
+        caseId: revision.caseId,
+        revisionNo: revision.revisionNo,
+        content: revision.content,
+        outcome: parsedSnapshot.success
+          ? parsedSnapshot.data.outcome
+          : undefined,
+      },
+    );
     await tx
       .update(deliveries)
       .set({
@@ -211,6 +258,7 @@ export async function publicationData(actor: Actor, caseId: string) {
       .select({
         id: deliveries.id,
         revisionId: deliveries.revisionId,
+        channel: deliveries.channel,
         status: deliveries.status,
         error: deliveries.error,
         attempts: deliveries.attempts,
@@ -224,7 +272,7 @@ export async function publicationData(actor: Actor, caseId: string) {
       .where(
         and(
           eq(publishedRevisions.caseId, caseId),
-          eq(deliveries.channel, "DISCORD"),
+          inArray(deliveries.channel, ["DISCORD", "EMAIL"]),
         ),
       ),
   ]);

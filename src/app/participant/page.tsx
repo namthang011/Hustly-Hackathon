@@ -1,9 +1,29 @@
+import Link from "next/link";
 import { requirePortal } from "../../server/auth/auth";
 import { listCases } from "../../server/services/cases";
-import Link from "next/link";
-import { CaseList, type CaseRow } from "../../components/cases/case-list";
-export default async function Participant() {
-  const actor = await requirePortal("PARTICIPANT");
+import { getContestsCatalog } from "../../server/services/contests";
+import { getTrendingContests } from "../../server/services/trending";
+import { listDiscordChannels } from "../../server/services/discord-channels";
+import type { CaseRow } from "../../components/cases/case-list";
+import { parseParticipantTab } from "../../domain/workspace-tabs";
+import { ParticipantWorkspace } from "../../components/cases/participant-workspace";
+
+export default async function Participant({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string | string[] }>;
+}) {
+  const [actor, sp] = await Promise.all([
+    requirePortal("PARTICIPANT"),
+    searchParams,
+  ]);
+  const initialTab = parseParticipantTab(sp?.tab);
+
+  const [catalog, trending, discordChannels] = await Promise.all([
+    getContestsCatalog(),
+    getTrendingContests(),
+    listDiscordChannels({ includeInactive: false }),
+  ]);
   let items: CaseRow[] = [];
   let unavailable = false;
   try {
@@ -11,29 +31,30 @@ export default async function Participant() {
   } catch {
     unavailable = true;
   }
+
   return (
     <main>
       <div className="page-heading">
         <div>
-          <h1 className="detail-title">Câu hỏi của bạn</h1>
+          <h1 className="detail-title">Không gian thí sinh</h1>
+          <p className="muted">
+            Khám phá cuộc thi đang nổi trên hustly.space, chat trực tiếp với AI
+            support và tham gia kênh Discord cộng đồng.
+          </p>
         </div>
+        <Link className="button" href="/participant/new">
+          Chat AI support →
+        </Link>
       </div>
-      <p><Link className="button" href="/participant/new">Gửi câu hỏi mới →</Link></p>
-      <div>
-        <section id="cases">
-          <div className="section-title">
-            <h2>Ca của bạn</h2>
-            {!unavailable && <span className="badge">{items.length} ca</span>}
-          </div>
-          {unavailable ? (
-            <p className="notice">
-              Chưa tải được dữ liệu. Vui lòng kiểm tra kết nối và thử lại.
-            </p>
-          ) : (
-            <CaseList items={items} role="PARTICIPANT" />
-          )}
-        </section>
-      </div>
+      <ParticipantWorkspace
+        initialTab={initialTab}
+        contests={catalog.contests}
+        catalogLabel={catalog.label}
+        trending={trending}
+        discordChannels={discordChannels}
+        cases={items}
+        casesUnavailable={unavailable}
+      />
     </main>
   );
 }

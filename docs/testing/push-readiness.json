@@ -1,7 +1,10 @@
 {
-  "at": "2026-12-19T06:16:16.852Z",
-  "candidatesScanned": 203,
-  "ignoredPrivatePaths": [],
+  "at": "2026-12-19T07:54:21.721Z",
+  "candidatesScanned": 261,
+  "ignoredPrivatePaths": [
+    ".env.local",
+    "demo-accounts.local.md"
+  ],
   "findings": [],
   "deletedTrackedFiles": [],
   "passed": true,

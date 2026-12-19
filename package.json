@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/db/seed.ts",
     "demo:accounts": "node scripts/db/setup-demo-accounts.mjs",
     "check:push": "node scripts/checks/check-push-ready.mjs",
-    "benchmark:adversarial": "node scripts/benchmark/run-adversarial-benchmark.mjs"
+    "benchmark:adversarial": "node scripts/benchmark/run-adversarial-benchmark.mjs",
+    "eval:harness": "node scripts/benchmark/run-harness-eval.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",

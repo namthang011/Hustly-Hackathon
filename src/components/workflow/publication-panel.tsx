@@ -85,7 +85,7 @@ export function PublicationPanel({
               <input name="confirmPublic" type="checkbox" required />
               Tôi xác nhận phát hành công khai nội dung quyết định đã duyệt.
             </label>
-            <button>Phát hành quyết định và gửi Discord</button>
+            <button>Phát hành quyết định và gửi Discord / Email</button>
           </fieldset>
         </form>
       )}
@@ -114,10 +114,13 @@ export function PublicationPanel({
             </form>
           )}
           {screen !== "publication" && <>
-          <h3>Lịch sử revision và gửi Discord</h3>
+          <h3>Lịch sử revision và điều phối thông báo (Discord / Email)</h3>
           {data.revisions.map((revision) => {
-            const delivery = data.deliveries.find(
+            const revisionDeliveries = data.deliveries.filter(
               (d) => d.revisionId === revision.id,
+            );
+            const hasEmailDelivery = revisionDeliveries.some(
+              (d) => d.channel === "EMAIL",
             );
             return (
               <article className="workflow-card" key={revision.id}>
@@ -134,43 +137,62 @@ export function PublicationPanel({
                   }).format(new Date(revision.publishedAt))}
                 </p>
                 <p className="question-text">{revision.content}</p>
-                {delivery ? (
+                {revisionDeliveries.length > 0 ? (
                   <>
-                    <p>
-                      Discord: <strong>{delivery.status}</strong> · Đã thử{" "}
-                      {delivery.attempts}/{MAX_DELIVERY_ATTEMPTS} lần
-                    </p>
-                    {delivery.error && (
-                      <p className="notice">
-                        Thông báo chưa gửi thành công ({delivery.error}). Bản
-                        công bố vẫn có hiệu lực trong demo.
+                    {revisionDeliveries.map((delivery) => {
+                      const channelName =
+                        delivery.channel === "EMAIL" ? "Email" : "Discord";
+                      return (
+                        <div key={delivery.id} className="history-entry">
+                          <p>
+                            {channelName}: <strong>{delivery.status}</strong> ·
+                            Đã thử {delivery.attempts}/{MAX_DELIVERY_ATTEMPTS}{" "}
+                            lần
+                          </p>
+                          {delivery.error && (
+                            <p className="notice">
+                              Thông báo {channelName} chưa gửi thành công (
+                              {delivery.error}). Bản công bố vẫn có hiệu lực
+                              trong demo.
+                            </p>
+                          )}
+                          {actor.role === "APPROVER" &&
+                            canRetryDelivery(
+                              delivery.status,
+                              delivery.attempts,
+                            ) && (
+                              <form
+                                onSubmit={(e) =>
+                                  void submit(
+                                    e,
+                                    `/api/deliveries/${delivery.id}/retry`,
+                                    {},
+                                  )
+                                }
+                              >
+                                <button className="secondary" disabled={busy}>
+                                  {delivery.status === "FAILED"
+                                    ? `Gửi lại ${channelName}`
+                                    : "Gửi thông báo đang chờ"}
+                                </button>
+                              </form>
+                            )}
+                          {delivery.status !== "SENT" &&
+                            delivery.attempts >= MAX_DELIVERY_ATTEMPTS && (
+                              <p className="muted">
+                                Đã hết số lần gửi {channelName}. Kiểm tra cấu
+                                hình và dùng link công bố để chia sẻ.
+                              </p>
+                            )}
+                        </div>
+                      );
+                    })}
+                    {!hasEmailDelivery && (
+                      <p className="muted">
+                        Agent điều phối Email: chưa cấu hình `RESEND_API_KEY` và
+                        `EMAIL_NOTIFY_TO` khi phát hành bản này.
                       </p>
                     )}
-                    {actor.role === "APPROVER" &&
-                      canRetryDelivery(delivery.status, delivery.attempts) && (
-                        <form
-                          onSubmit={(e) =>
-                            void submit(
-                              e,
-                              `/api/deliveries/${delivery.id}/retry`,
-                              {},
-                            )
-                          }
-                        >
-                          <button className="secondary" disabled={busy}>
-                            {delivery.status === "FAILED"
-                              ? "Gửi lại Discord"
-                              : "Gửi thông báo đang chờ"}
-                          </button>
-                        </form>
-                      )}
-                    {delivery.status !== "SENT" &&
-                      delivery.attempts >= MAX_DELIVERY_ATTEMPTS && (
-                        <p className="muted">
-                          Đã hết số lần gửi. Kiểm tra cấu hình và dùng link công
-                          bố để chia sẻ.
-                        </p>
-                      )}
                   </>
                 ) : (
                   <p>Chưa tải được trạng thái thông báo.</p>

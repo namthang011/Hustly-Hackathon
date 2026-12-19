@@ -49,7 +49,7 @@ Bằng chứng và phạm vi từng lượt nằm trong [chỉ mục kiểm th�
 
 ## Cần hoàn thành
 
-- [ ] Chạy benchmark 10 câu bên dưới, giữ cả kết quả sai.
+- [x] Chạy benchmark 10 câu bên dưới, giữ cả kết quả sai (lượt local `gemini-3.5-flash-lite` / `liveops-v4` đạt 9/10, câu #3 gặp lỗi `AI_UNAVAILABLE` và được đưa an toàn vào hàng chờ — xem [benchmark-10-2026-12-19T06-42-36-449Z.json](docs/testing/benchmark-10-2026-12-19T06-42-36-449Z.json)).
 - [ ] Đo thời gian xử lý thủ công và có AI trên cùng loại ca; ghi số mẫu.
 - [ ] Phỏng vấn BTC/thí sinh, lưu bằng chứng ẩn danh và insight thực tế.
 - [ ] Thử trên điện thoại vật lý; số đo trình duyệt hiện tại chưa thay bước này.

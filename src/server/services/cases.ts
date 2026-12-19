@@ -14,6 +14,7 @@ import {
 import { analyze, PROMPT_VERSION } from "../ai/analyze";
 import { canReadCase, type Actor } from "../../domain/authority";
 import { HttpError } from "../http/http";
+import { findMatchingCacheEntry } from "./knowledge-cache";
 export async function listCases(actor: Actor, queue = false) {
   if (queue && actor.role === "PARTICIPANT")
     throw new HttpError(403, "Chỉ BTC được xem Decision Queue.");
@@ -64,6 +65,10 @@ export async function caseDetail(actor: Actor, id: string) {
     claims: caseClaims,
     citations: caseCitations,
     answer: item.status === "ANSWERED" ? drafts[0]?.content : null,
+    draftContent: drafts[0]?.content ?? null,
+    draftModel: drafts[0]?.model ?? null,
+    fromCache: drafts[0]?.model === "btc-knowledge-cache",
+    btcReplied: drafts[0]?.model === "btc-verified-reply",
     aiError: drafts[0]?.error ?? null,
   };
 }
@@ -94,6 +99,36 @@ export async function createCase(actor: Actor, question: string) {
     return rows;
   });
   try {
+    // 1. Check BTC-approved AI Knowledge Cache first to avoid re-asking BTC
+    const cached = await findMatchingCacheEntry(question);
+    if (cached) {
+      await db.transaction(async (tx) => {
+        const [current] = await tx
+          .select()
+          .from(cases)
+          .where(eq(cases.id, item.id))
+          .for("update");
+        if (!current || current.status !== "PENDING_VERIFICATION") return;
+        await tx.delete(claims).where(eq(claims.caseId, item.id));
+        await tx.insert(aiDrafts).values({
+          caseId: item.id,
+          content: cached.entry.answer,
+          model: "btc-knowledge-cache",
+          promptVersion: "cache-hit-v1",
+          error: null,
+        });
+        await tx
+          .update(cases)
+          .set({
+            category: "FAQ",
+            status: "ANSWERED",
+            evidenceStatus: "VERIFIED",
+          })
+          .where(eq(cases.id, item.id));
+      });
+      return { id: item.id };
+    }
+
     const allRules = await db.select().from(ruleClauses);
     const now = new Date();
     const rules = allRules.filter(rule => rule.effectiveFrom <= now && (!rule.effectiveTo || now < rule.effectiveTo));

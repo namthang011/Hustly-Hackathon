@@ -1,4 +1,5 @@
-import { PortalLogin } from "../../../components/auth/portal-login";
-export default function Login() {
-  return <PortalLogin role="APPROVER" />;
+import { redirect } from "next/navigation";
+
+export default function ApproverLoginRedirect() {
+  redirect("/operator/login");
 }

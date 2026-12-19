@@ -18,6 +18,8 @@ beforeEach(() => {
   vi.stubEnv("GEMINI_API_KEY", "");
   vi.stubEnv("GEMINI_MODEL", "");
   vi.stubEnv("DISCORD_WEBHOOK_URL", "");
+  vi.stubEnv("RESEND_API_KEY", "");
+  vi.stubEnv("EMAIL_NOTIFY_TO", "");
 });
 
 afterEach(() => {
@@ -34,6 +36,7 @@ describe("GET /api/health", () => {
       database: "not_configured",
       aiConfigured: false,
       discordConfigured: false,
+      emailConfigured: false,
     });
     expect(mocks.getDb).not.toHaveBeenCalled();
   });
@@ -49,9 +52,12 @@ describe("GET /api/health", () => {
       database: "not_configured",
       aiConfigured: false,
       discordConfigured: true,
+      emailConfigured: false,
     });
 
     vi.stubEnv("GEMINI_MODEL", "gemini-2.5-flash");
+    vi.stubEnv("RESEND_API_KEY", "test-resend-key");
+    vi.stubEnv("EMAIL_NOTIFY_TO", "demo@example.com");
     res = await GET();
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
@@ -59,6 +65,7 @@ describe("GET /api/health", () => {
       database: "not_configured",
       aiConfigured: true,
       discordConfigured: true,
+      emailConfigured: true,
     });
   });
 
@@ -76,6 +83,7 @@ describe("GET /api/health", () => {
       database: "ok",
       aiConfigured: true,
       discordConfigured: false,
+      emailConfigured: false,
     });
     expect(mocks.getDb).toHaveBeenCalledTimes(1);
     expect(mocks.execute).toHaveBeenCalledTimes(1);
@@ -106,6 +114,7 @@ describe("GET /api/health", () => {
       database: "unavailable",
       aiConfigured: false,
       discordConfigured: false,
+      emailConfigured: false,
     });
   });
 });

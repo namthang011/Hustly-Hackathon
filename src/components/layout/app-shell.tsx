@@ -1,11 +1,97 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import type { Actor } from "../../domain/authority";
 import { portals, portalHome } from "../../domain/portals";
 import { LogoutButton } from "../auth/logout-button";
 import { Icon, type IconName } from "./icon";
+
+type SidebarLinkItem = {
+  href: string;
+  label: string;
+  icon: IconName;
+  matchPath?: string;
+  matchTab?: string;
+  isDefaultTab?: boolean;
+};
+
+function isLinkActive(
+  link: SidebarLinkItem,
+  path: string,
+  currentTab: string | null,
+): boolean {
+  if (link.matchTab && link.matchPath) {
+    if (path !== link.matchPath) return false;
+    if (currentTab) return currentTab === link.matchTab;
+    return Boolean(link.isDefaultTab);
+  }
+  return path === link.href;
+}
+
+function SidebarNavInner({
+  links,
+  path,
+  onNavigate,
+}: {
+  links: SidebarLinkItem[];
+  path: string;
+  onNavigate: () => void;
+}) {
+  const searchParams = useSearchParams();
+  const currentTab = searchParams?.get("tab") ?? null;
+
+  return (
+    <nav aria-label="Menu vai trò">
+      {links.map((link) => {
+        const active = isLinkActive(link, path, currentTab);
+        return (
+          <Link
+            className={active ? "sidebar-link active" : "sidebar-link"}
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            onClick={onNavigate}
+          >
+            <Icon name={link.icon} size={18} />
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function SidebarNavFallback({
+  links,
+  path,
+  onNavigate,
+}: {
+  links: SidebarLinkItem[];
+  path: string;
+  onNavigate: () => void;
+}) {
+  return (
+    <nav aria-label="Menu vai trò">
+      {links.map((link) => {
+        const active = isLinkActive(link, path, null);
+        return (
+          <Link
+            className={active ? "sidebar-link active" : "sidebar-link"}
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            onClick={onNavigate}
+          >
+            <Icon name={link.icon} size={18} />
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function AppShell({
   actor,
   children,
@@ -15,29 +101,93 @@ export function AppShell({
 }) {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const withSidebar =
     !!actor &&
     !path.endsWith("/login") &&
     path !== "/register" &&
     !path.startsWith("/official/");
   const home = actor ? portalHome(actor.role) : "/";
-  const links: { href: string; label: string; icon: IconName }[] = actor
-    ? [
-        { href: home, label: "Tổng quan", icon: "grid" },
-        {
-          href:
-            home + (actor.role === "PARTICIPANT" ? "/new" : "#cases"),
-          label: actor.role === "PARTICIPANT" ? "Gửi câu hỏi" : "Ca cần xử lý",
-          icon: "message",
-        },
-        {
-          href: home + (actor.role === "PARTICIPANT" ? "#cases" : "#published"),
-          label: actor.role === "PARTICIPANT" ? "Ca của tôi" : "Ca đã công bố",
-          icon: "history",
-        },
-        ...(actor.role === "OPERATOR" ? [{ href: "/operator/rules", label: "Quản lý thể lệ", icon: "shield" as const }] : []),
-      ]
+  const links: SidebarLinkItem[] = actor
+    ? actor.role === "PARTICIPANT"
+      ? [
+          {
+            href: "/participant?tab=contests",
+            label: "Khám phá cuộc thi",
+            icon: "grid",
+            matchPath: "/participant",
+            matchTab: "contests",
+            isDefaultTab: true,
+          },
+          {
+            href: "/participant?tab=trending",
+            label: "Cuộc thi đang nổi",
+            icon: "check",
+            matchPath: "/participant",
+            matchTab: "trending",
+          },
+          { href: "/participant/new", label: "AI support", icon: "robot" },
+          {
+            href: "/participant?tab=discord",
+            label: "Kênh Discord",
+            icon: "message",
+            matchPath: "/participant",
+            matchTab: "discord",
+          },
+          {
+            href: "/participant?tab=history",
+            label: "Lịch sử câu hỏi",
+            icon: "history",
+            matchPath: "/participant",
+            matchTab: "history",
+          },
+        ]
+      : [
+          {
+            href: `${home}?tab=cases`,
+            label: "Cần BTC phản hồi",
+            icon: "message",
+            matchPath: home,
+            matchTab: "cases",
+            isDefaultTab: true,
+          },
+          {
+            href: `${home}?tab=ai-cache`,
+            label: "Bộ nhớ AI Cache",
+            icon: "robot",
+            matchPath: home,
+            matchTab: "ai-cache",
+          },
+          {
+            href: `${home}?tab=trending`,
+            label: "Cuộc thi đang nổi",
+            icon: "file",
+            matchPath: home,
+            matchTab: "trending",
+          },
+          {
+            href: `${home}?tab=contests`,
+            label: "Cuộc thi",
+            icon: "grid",
+            matchPath: home,
+            matchTab: "contests",
+          },
+          {
+            href: "/operator/create-contest",
+            label: "Tạo cuộc thi (Agent)",
+            icon: "robot",
+          },
+          {
+            href: "/operator/discord",
+            label: "Quản lý Discord",
+            icon: "external",
+          },
+          {
+            href: "/monitor",
+            label: "Monitor Harness",
+            icon: "check" as const,
+          },
+        ]
     : [];
   return (
     <>
@@ -67,10 +217,6 @@ export function AppShell({
           <span className="product-tag">liveops</span>
         </div>
         <nav className="topbar-actions" aria-label="Điều hướng chính">
-          <span className="demo-status">
-            <i />
-            Môi trường test
-          </span>
           <button
             className="icon-button"
             aria-label={
@@ -118,26 +264,21 @@ export function AppShell({
               <span className="status-dot" />
             </div>
             <p className="sidebar-caption">KHÔNG GIAN LÀM VIỆC</p>
-            <nav aria-label="Menu vai trò">
-              {links.map((link) => (
-                <Link
-                  className={
-                    path === link.href
-                      ? "sidebar-link active"
-                      : "sidebar-link"
-                  }
-                  key={link.href}
-                  href={link.href}
-                  aria-current={
-                    path === link.href ? "page" : undefined
-                  }
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Icon name={link.icon} size={18} />
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+            <Suspense
+              fallback={
+                <SidebarNavFallback
+                  links={links}
+                  path={path}
+                  onNavigate={() => setMenuOpen(false)}
+                />
+              }
+            >
+              <SidebarNavInner
+                links={links}
+                path={path}
+                onNavigate={() => setMenuOpen(false)}
+              />
+            </Suspense>
             <a
               className="sidebar-external"
               href="https://www.hustlyspace.com"

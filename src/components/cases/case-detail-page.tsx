@@ -3,6 +3,7 @@ import { portalHome } from "../../domain/portals";
 import { PublicationPanel } from "../workflow/publication-panel";
 import { publicationData } from "../../server/services/publish";
 import { WorkflowPanel } from "../workflow/workflow-panel";
+import { BtcQuickReplyPanel } from "../workflow/btc-quick-reply-panel";
 import { getWorkflow } from "../../server/services/workflow";
 import Link from "next/link";
 import { z } from "zod";
@@ -63,26 +64,43 @@ export async function CaseDetailPage({ id, role, step }: { id: string; role: Rol
   return (
     <main>
       <Link href={portalHome(actor.role)}>← Quay lại danh sách</Link>
-      <h1 className="detail-title">{title}</h1>
-      <CaseProgress role={role} caseId={id} step={step} status={data.item.status} />
+      <h1 className="detail-title">
+        {actor.role === "PARTICIPANT" ? title : "Phản hồi câu hỏi & Cập nhật AI"}
+      </h1>
+      {actor.role === "PARTICIPANT" && (
+        <CaseProgress role={role} caseId={id} step={step} status={data.item.status} />
+      )}
       <section>
         <div className="badges">
           <span className="badge">{statusLabels[data.item.status]}</span>
           <span className={`badge ${data.item.evidenceStatus.toLowerCase()}`}>
             {data.item.evidenceStatus}
           </span>
+          {data.fromCache && (
+            <span className="badge verified">Bộ nhớ BTC · Cache Hit</span>
+          )}
+          {data.btcReplied && (
+            <span className="badge verified">BTC đã phản hồi &amp; dạy AI</span>
+          )}
         </div>
         <h2 className="question-text">{data.item.question}</h2>
         <p className="muted">Mã ca: {id}</p>
         {data.answer ? (
-          <>
-            <h3>AI trả lời theo điều khoản</h3>
+          <div className="ai-answer-card">
+            <h3>
+              {data.fromCache
+                ? "AI trả lời tự động từ bộ nhớ BTC Cache"
+                : data.btcReplied
+                  ? "Phản hồi chính thức từ BTC (đã đồng bộ AI)"
+                  : "AI trả lời theo điều khoản hiệu lực"}
+            </h3>
             <p className="question-text">{data.answer}</p>
             <p className="muted">
-              Đây là câu trả lời hỗ trợ, không phải quyết định chính thức của
-              BTC.
+              {data.fromCache || data.btcReplied
+                ? "Nội dung đã được BTC xác nhận và đồng bộ vào AI support."
+                : "Câu trả lời hỗ trợ dựa trên trích dẫn nguyên văn từ thể lệ trong DB (không thay thế quyết định ngoại lệ của BTC)."}
             </p>
-          </>
+          </div>
         ) : data.hasPublishedDecision ? (
           <p className="notice">
             <Link href={`/official/${id}`}>Mở quyết định đã công bố →</Link>
@@ -90,10 +108,38 @@ export async function CaseDetailPage({ id, role, step }: { id: string; role: Rol
               " · Bản hiện tại vẫn có hiệu lực trong khi BTC xử lý đính chính."}
           </p>
         ) : (
-          <p className="notice">
-            Ca đang chờ BTC xử lý. Chưa có kết luận chính thức.
-            {data.aiError ? " AI chưa sẵn sàng; câu hỏi đã được lưu." : ""}
-          </p>
+          <div className="harness-reason-card">
+            <h3>
+              {data.aiError
+                ? "AI tạm gián đoạn — đã chuyển BTC xử lý"
+                : data.item.evidenceStatus === "CONFLICTED"
+                  ? "Phát hiện mâu thuẫn điều khoản — AI chặn tự kết luận"
+                  : "Cần BTC xác minh bằng chứng — AI không tự duyệt ngoại lệ"}
+            </h3>
+            <p className="muted">
+              {data.aiError
+                ? "Dịch vụ AI chưa phản hồi; hệ thống đã lưu câu hỏi an toàn vào hàng chờ BTC."
+                : data.item.evidenceStatus === "CONFLICTED"
+                  ? "Hệ thống phát hiện xung đột giữa các điều khoản liên quan (CONFLICTED) nên chuyển BTC phân xử và phát hành quyết định chính thức."
+                  : "Câu hỏi chứa lời khai/yêu cầu ngoại lệ chưa được xác minh (UNVERIFIED). Theo nguyên tắc Harness, AI chỉ trả lời FAQ có căn cứ rõ và không tự chấp thuận ngoại lệ."}
+            </p>
+            {role === "PARTICIPANT" && data.claims.length > 0 && (
+              <ul className="claim-summary-list">
+                {data.claims.map((claim) => (
+                  <li key={claim.id}>
+                    <strong>{claim.evidenceStatus}:</strong> {claim.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {role === "PARTICIPANT" && (
+              <p>
+                <Link className="contest-link" href="/participant/new">
+                  Thử hỏi câu FAQ thể lệ để AI trả lời ngay →
+                </Link>
+              </p>
+            )}
+          </div>
         )}
       </section>
       {(step === "evidence" || step === "proposal" || step === "tracking" || (step === "result" && !!data.answer)) && <section>
@@ -111,35 +157,85 @@ export async function CaseDetailPage({ id, role, step }: { id: string; role: Rol
           <p>Chưa có trích dẫn được kiểm chứng.</p>
         )}
       </section>}
-      {publication && (step === "publication" || step === "delivery") && (
-        <PublicationPanel
-          actor={actor}
+      {actor.role !== "PARTICIPANT" && (
+        <BtcQuickReplyPanel
           caseId={id}
-          status={data.item.status}
-          approved={
-            latestApproved
-              ? { id: latestApproved.id, content: latestApproved.content }
-              : null
-          }
-          screen={role === "APPROVER" ? step as "publication" | "delivery" : "all"}
-          nextPath={role === "APPROVER" && step === "publication" ? `${base}/delivery` : role === "OPERATOR" ? `${base}/evidence` : undefined}
-          data={publication}
+          question={data.item.question}
+          initialAiDraft={data.draftContent}
+          aiError={data.aiError}
+          currentStatus={data.item.status}
         />
       )}
-      {workflow && (step === "evidence" || step === "proposal" || step === "review") && (
-        <WorkflowPanel
-          actor={actor}
-          caseId={id}
-          status={data.item.status}
-          evidence={data.item.evidenceStatus}
-          claims={data.claims}
-          screen={step as "evidence" | "proposal" | "review"}
-          nextPath={step === "proposal" ? `${base}/review` : role === "APPROVER" && step === "review" ? `${base}/publication` : undefined}
-          data={workflow}
-        />
+      {actor.role !== "PARTICIPANT" && (
+        <details className="history-drawer">
+          <summary>
+            Quy trình xác minh 2 cấp &amp; Công bố chính thức nâng cao (tùy chọn){" "}
+            <span className="badge">{title}</span>
+          </summary>
+          <div className="history-drawer-body">
+            <CaseProgress
+              role={role}
+              caseId={id}
+              step={step}
+              status={data.item.status}
+            />
+            {publication && (step === "publication" || step === "delivery") && (
+              <PublicationPanel
+                actor={actor}
+                caseId={id}
+                status={data.item.status}
+                approved={
+                  latestApproved
+                    ? { id: latestApproved.id, content: latestApproved.content }
+                    : null
+                }
+                screen={
+                  role === "APPROVER"
+                    ? (step as "publication" | "delivery")
+                    : "all"
+                }
+                nextPath={
+                  role === "APPROVER" && step === "publication"
+                    ? `${base}/delivery`
+                    : role === "OPERATOR"
+                      ? `${base}/evidence`
+                      : undefined
+                }
+                data={publication}
+              />
+            )}
+            {workflow &&
+              (step === "evidence" ||
+                step === "proposal" ||
+                step === "review") && (
+                <WorkflowPanel
+                  actor={actor}
+                  caseId={id}
+                  status={data.item.status}
+                  evidence={data.item.evidenceStatus}
+                  claims={data.claims}
+                  screen={step as "evidence" | "proposal" | "review"}
+                  nextPath={
+                    step === "proposal"
+                      ? `${base}/review`
+                      : role === "APPROVER" && step === "review"
+                        ? `${base}/publication`
+                        : undefined
+                  }
+                  data={workflow}
+                />
+              )}
+            {step === "proposal" && data.item.status !== "PENDING_VERIFICATION" && (
+              <p className="notice">Đề xuất đang được xử lý hoặc đã hoàn tất.</p>
+            )}
+            {step === "review" && data.item.status === "PENDING_VERIFICATION" && (
+              <p className="notice">
+                Đang chờ Operator xác minh và gửi đề xuất.
+              </p>
+            )}
+          </div>
+        </details>
       )}
-      {step === "proposal" && data.item.status !== "PENDING_VERIFICATION" && <section><p className="notice">Đề xuất đang được xử lý hoặc đã hoàn tất.</p></section>}
-      {step === "review" && data.item.status === "PENDING_VERIFICATION" && <section><p className="notice">Đang chờ Operator xác minh và gửi đề xuất.</p></section>}
       {workflowUnavailable && (
         <section>
           <p className="notice">

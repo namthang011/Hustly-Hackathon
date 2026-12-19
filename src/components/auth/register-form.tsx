@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { Role } from "../../domain/authority";
+import { portals, visibleLoginRoles } from "../../domain/portals";
 
 export function RegisterForm({
   initialRole = "PARTICIPANT",
@@ -9,7 +10,12 @@ export function RegisterForm({
   initialRole?: Role;
 }) {
   const router = useRouter();
-  const [role, setRole] = useState<Role>(initialRole);
+  const safeInitialRole: Role = visibleLoginRoles.includes(initialRole)
+    ? initialRole
+    : initialRole === "APPROVER"
+      ? "OPERATOR"
+      : "PARTICIPANT";
+  const [role, setRole] = useState<Role>(safeInitialRole);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -59,9 +65,11 @@ export function RegisterForm({
           value={role}
           onChange={(e) => setRole(e.target.value as Role)}
         >
-          <option value="PARTICIPANT">Thí sinh — Gửi câu hỏi & theo dõi ca</option>
-          <option value="OPERATOR">BTC Operator — Xác minh & soạn đề xuất</option>
-          <option value="APPROVER">BTC Approver — Duyệt & phát hành</option>
+          {visibleLoginRoles.map((r) => (
+            <option key={r} value={r}>
+              {portals[r].label} — {portals[r].description}
+            </option>
+          ))}
         </select>
 
         <label htmlFor="reg-name">Tên hiển thị</label>
@@ -84,7 +92,7 @@ export function RegisterForm({
           minLength={3}
           maxLength={32}
           pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,31}"
-          placeholder="Ví dụ: tester01 (không dùng participant/operator/approver)"
+          placeholder="Ví dụ: tester01 (không dùng participant/operator)"
         />
 
         <label htmlFor="reg-password">Mật khẩu (tối thiểu 8 ký tự)</label>

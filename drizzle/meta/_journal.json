@@ -15,6 +15,20 @@
       "when": 1797659000000,
       "tag": "0001_test_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797664500000,
+      "tag": "0002_ai_cache_discord_channels",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797670000000,
+      "tag": "0003_managed_contests_org",
+      "breakpoints": true
     }
   ]
 }

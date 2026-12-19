@@ -144,6 +144,7 @@ npm test                                       # Chạy toàn bộ unit & integr
 npm run check:push                             # Quét secret/file riêng trước khi commit/push
 npm run build                                  # Kiểm tra build production
 npm run benchmark:adversarial -- --dry-run     # Kiểm tra offline bộ định nghĩa Benchmark 10 câu
+npm run eval:harness                           # Chạy đánh giá 6 trụ cột harness + stress test -> report/result.md
 ```
 
 Để chạy bộ **Benchmark 10 câu adversarial** thật trên môi trường đang chạy (có Gemini):
@@ -199,6 +200,7 @@ Các số liệu dưới đây đều gắn với file kết quả thực tế t
 
 | Hạng mục | Kết quả ghi nhận | Nguồn bằng chứng |
 |---|---|---|
+| Đánh giá 6 trụ cột Harness & Stress Test (RBAC, concurrency, latency p50/p95/p99, context retention, trace) | Đã thực đo tự động trên local + Postgres 16 | [report/result.md](report/result.md) · [harness-eval.json](report/harness-eval.json) |
 | Smoke test 6 câu theo booklet HACK@HUSTLY 2026 (public) | **6/6 đạt** ở lượt mới nhất (các lượt trước: 3/6 → 0/6 → 5/6) | [docs/testing/booklet/RESULTS.md](docs/testing/booklet/RESULTS.md) |
 | Luồng 3 tài khoản + phân quyền + Discord `SENT` (public) | Đạt, kiểm tra trên cloud DB | [docs/testing/public-browser-steps/audit.json](docs/testing/public-browser-steps/audit.json) |
 | Luồng xác minh, từ chối, concurrency, revision 2, retry, trigger DB (local) | Đạt trên môi trường local | [docs/testing/live-88df0cc9-59c5-4915-8b32-9700a0dcb950.json](docs/testing/live-88df0cc9-59c5-4915-8b32-9700a0dcb950.json) |
@@ -216,7 +218,8 @@ Các số liệu dưới đây đều gắn với file kết quả thực tế t
 
 | Tài liệu | Nội dung |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Sơ đồ khối luồng logic, sơ đồ tuần tự kiểm soát AI và máy trạng thái |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Sơ đồ khối luồng logic (ngang), sơ đồ tuần tự kiểm soát AI và máy trạng thái |
+| [report/result.md](report/result.md) | Báo cáo chỉ số đánh giá 6 trụ cột Harness, stress test & độ trễ thực đo |
 | [docs/DEMO.md](docs/DEMO.md) | Hướng dẫn demo từng bước với 3 tài khoản và quản lý thể lệ |
 | [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) | Cài đặt Docker / Postgres, Gemini, Discord và chạy trên máy local |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploy Vercel/Neon, chạy script kiểm thử và kiểm tra trước khi push |

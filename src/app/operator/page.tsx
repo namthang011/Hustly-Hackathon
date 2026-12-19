@@ -1,4 +1,10 @@
 import { StaffDashboard } from "../../components/cases/staff-dashboard";
-export default function Operator() {
-  return <StaffDashboard role="OPERATOR" />;
+
+export default async function Operator({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string | string[] }>;
+}) {
+  const sp = await searchParams;
+  return <StaffDashboard role="OPERATOR" initialTab={sp?.tab} />;
 }

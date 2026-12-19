@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { isDemoQuickLoginEnabled } from "../../domain/account";
+import { visibleLoginRoles } from "../../domain/portals";
 import { DemoQuickLoginButton } from "../../components/auth/demo-role-cards";
 import { LoginForm } from "../../components/auth/login-form";
 
@@ -16,9 +17,9 @@ export default function Login() {
         <h1 className="detail-title">Đăng nhập LiveOps</h1>
         {quickLoginEnabled && (
           <div className="demo-quick-box">
-            <DemoQuickLoginButton role="PARTICIPANT" />
-            <DemoQuickLoginButton role="OPERATOR" />
-            <DemoQuickLoginButton role="APPROVER" />
+            {visibleLoginRoles.map((role) => (
+              <DemoQuickLoginButton key={role} role={role} />
+            ))}
           </div>
         )}
         <LoginForm />

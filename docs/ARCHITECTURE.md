@@ -12,47 +12,49 @@ Tài liệu này mô tả luồng logic, tương tác kiểm soát AI (AI Harnes
 
 ## 1. Sơ đồ khối luồng logic
 
-Thể hiện đầy đủ các điểm rẽ nhánh, cổng kiểm định AI Harness và chặn vượt quyền trên server:
+Trình bày theo chiều ngang (`flowchart LR`) qua 4 giai đoạn: **Tiếp nhận & AI Harness** → **BTC Operator** → **BTC Approver** → **Công bố & Đính chính**:
 
 ```mermaid
-flowchart TD
-    A["Thí sinh gửi câu hỏi + xác nhận công khai/giả lập"] --> B["Server lưu Case (PENDING_VERIFICATION) + Claim (UNVERIFIED) vào DB"]
-    B --> C["Lấy RuleClause đang hiệu lực và gọi Gemini AI"]
-    C --> D{"AI khả dụng và trả JSON hợp lệ?"}
+flowchart LR
+    subgraph S1["1. Tiếp nhận & AI Harness"]
+        direction TB
+        A["Thí sinh gửi câu hỏi\n+ xác nhận công khai/giả lập"] --> B["Lưu Case (PENDING_VERIFICATION)\n+ Claim (UNVERIFIED) vào DB"]
+        B --> C["Lấy RuleClause hiệu lực\nvà gọi Gemini AI"]
+        C --> D{"AI trả JSON hợp lệ\nvà quote khớp nguyên văn DB?"}
+        D -- "FAQ + VERIFIED\n+ 0 claims" --> ANS["ANSWERED\nTrả lời kèm trích dẫn"]
+        D -- "UNVERIFIED / CONFLICTED\nhoặc AI lỗi" --> Q["Decision Queue\nChờ BTC xử lý"]
+    end
 
-    D -- "Không (lỗi/timeout/quota)" --> Q["Đưa vào Decision Queue (UNVERIFIED, AI_UNAVAILABLE)"]
-    D -- "Có" --> E["Server đối chiếu sourceId thành quote nguyên văn DB và kiểm hiệu lực"]
-    E --> F{"FAQ + VERIFIED + 0 claims + đủ trích dẫn hợp lệ?"}
+    subgraph S2["2. BTC Operator"]
+        direction TB
+        V["Xác minh từng Claim\n(lưu Verification)"] --> P["Soạn Proposal\n(GRANT / DENY + điều khoản)"]
+        P --> PB{"Kiểm proposalBlocker"}
+        PB -- "Thiếu xác minh / GRANT còn UNVERIFIED\n/ CONFLICTED thiếu xử lý" --> BLK["Chặn HTTP 409\nBổ sung xác minh"]
+        BLK --> V
+        PB -- "Hợp lệ" --> PA["Lưu Proposal + Snapshot\n→ PENDING_APPROVAL"]
+    end
 
-    F -- "Có" --> ANS["Trạng thái: ANSWERED (Trả lời hỗ trợ kèm trích dẫn điều khoản)"]
-    F -- "Không (UNVERIFIED / CONFLICTED)" --> Q
+    subgraph S3["3. BTC Approver"]
+        direction TB
+        AP["Xem hồ sơ & quyết định\n(Approver ≠ Proposer + có lý do)"] --> DEC{"Kết quả duyệt"}
+        DEC -- "REJECT" --> REJ["Trả về\nPENDING_VERIFICATION"]
+        DEC -- "APPROVE" --> APP["APPROVED\n(chưa công bố)"]
+        APP --> PUB["Tích xác nhận &\nbấm Phát hành"]
+    end
 
-    Q --> V["BTC Operator đối chiếu bằng chứng và lưu Verification cho từng Claim"]
-    V --> P["BTC Operator soạn Proposal (GRANT hoặc DENY) + chọn điều khoản"]
-    P --> PB{"Kiểm proposalBlocker"}
+    subgraph S4["4. Công bố & Thông báo"]
+        direction TB
+        REV["Tạo PublishedRevision bất biến\n(DB Trigger chặn sửa/xóa)\n→ PUBLISHED"] --> OFF["Trang công khai\n/official/{caseId}"]
+        REV --> DSC["Agent điều phối gửi Discord + Email\n(SENT / FAILED, retry ≤ 3)"]
+        OFF --> COR{"Cần đính chính?"}
+        COR -- "Operator mở đính chính" --> REV2["Quay lại bước xác minh\n(tạo Revision N+1)"]
+    end
 
-    PB -- "Thiếu xác minh / GRANT còn UNVERIFIED / CONFLICTED thiếu xử lý" --> BLK["Chặn HTTP 409 — Trả về Operator bổ sung"]
-    BLK --> V
-    PB -- "Hợp lệ" --> PA["Lưu Proposal + clauseSnapshot → Trạng thái PENDING_APPROVAL"]
-
-    PA --> AP["BTC Approver xem hồ sơ và nhập quyết định + lý do bắt buộc"]
-    AP --> AC{"Approver khác Proposer và có lý do?"}
-    AC -- "Không" --> E403["Chặn HTTP 403 / 400"]
-    AC -- "Có" --> DEC{"Quyết định của Approver"}
-
-    DEC -- "REJECT (Từ chối)" --> Q
-    DEC -- "APPROVE (Duyệt)" --> APP["Trạng thái: APPROVED (Chưa công bố)"]
-
-    APP --> PUB["Approver tích xác nhận và bấm Phát hành"]
-    PUB --> REV["DB tạo PublishedRevision bất biến (Trigger chặn UPDATE/DELETE) + Delivery PENDING → PUBLISHED"]
-    REV --> DSC["Gửi link /official/{caseId} sang Discord Webhook"]
-    DSC --> DR{"Gửi thành công?"}
-    DR -- "Có" --> SENT["Delivery: SENT"]
-    DR -- "Lỗi mạng/429" --> FAIL["Delivery: FAILED (Approver retry tối đa 3 lần, bản công bố vẫn hiệu lực)"]
-
-    REV --> COR{"BTC cần đính chính?"}
-    COR -- "Có (Operator mở đính chính)" --> Q
-    COR -- "Không" --> END["Trang /official/{caseId} công khai (lưu đủ lịch sử ?revision=1..N)"]
+    Q --> V
+    PA --> AP
+    REJ -.-> Q
+    PUB --> REV
+    REV2 -.-> Q
 ```
 
 ---

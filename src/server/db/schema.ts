@@ -4,6 +4,7 @@ import {
   text,
   timestamp,
   integer,
+  boolean,
   uniqueIndex,
   jsonb,
   pgEnum,
@@ -178,3 +179,75 @@ export const deliveries = pgTable(
     uniqueIndex("delivery_revision_channel_unique").on(t.revisionId, t.channel),
   ],
 );
+export const aiKnowledgeCache = pgTable("ai_knowledge_cache", {
+  id: id(),
+  contestSlug: text("contest_slug"),
+  questionPattern: text("question_pattern").notNull(),
+  normalizedQuestion: text("normalized_question").notNull(),
+  keywords: jsonb("keywords").$type<string[]>().notNull(),
+  answer: text("answer").notNull(),
+  sourceCaseId: uuid("source_case_id").references(() => cases.id),
+  approvedById: uuid("approved_by_id")
+    .notNull()
+    .references(() => users.id),
+  approvedByName: text("approved_by_name").notNull(),
+  hitCount: integer("hit_count").notNull().default(0),
+  active: boolean("active").notNull().default(true),
+  createdAt: created(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+export const discordChannels = pgTable("discord_channels", {
+  id: id(),
+  name: text("name").notNull(),
+  category: text("category").notNull().default("Thông báo"),
+  description: text("description").notNull(),
+  inviteUrl: text("invite_url").notNull(),
+  webhookUrl: text("webhook_url"),
+  autoAnnounce: boolean("auto_announce").notNull().default(false),
+  active: boolean("active").notNull().default(true),
+  lastStatus: text("last_status"),
+  lastSentAt: timestamp("last_sent_at", { withTimezone: true }),
+  createdAt: created(),
+});
+export type LaunchTraceStep = {
+  step: string;
+  title: string;
+  status: "DONE" | "SKIPPED" | "FAILED";
+  detail: string;
+  durationMs: number;
+};
+export const managedContests = pgTable(
+  "managed_contests",
+  {
+    id: id(),
+    slug: text("slug").notNull(),
+    name: text("name").notNull(),
+    category: text("category").notNull(),
+    tagline: text("tagline").notNull(),
+    description: text("description").notNull(),
+    deadline: text("deadline").notNull(),
+    teamSize: text("team_size").notNull(),
+    restrictions: jsonb("restrictions").$type<string[]>().notNull(),
+    status: text("status").notNull().default("Đang mở"),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id),
+    launchTrace: jsonb("launch_trace").$type<LaunchTraceStep[]>(),
+    createdAt: created(),
+  },
+  (t) => [uniqueIndex("managed_contests_slug_unique").on(t.slug)],
+);
+export const organizerMembers = pgTable("organizer_members", {
+  id: id(),
+  email: text("email").notNull(),
+  department: text("department").notNull().default("Ban tổ chức"),
+  roleLabel: text("role_label").notNull().default("BTC Member"),
+  contestSlug: text("contest_slug"),
+  status: text("status").notNull().default("ACTIVE"),
+  addedBy: uuid("added_by")
+    .notNull()
+    .references(() => users.id),
+  createdAt: created(),
+});

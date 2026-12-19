@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Vietnam AI Innovation Challenge 2026">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071a52"/>
+      <stop offset="48%" stop-color="#0e4bbd"/>
+      <stop offset="100%" stop-color="#020b2c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#25e6ef" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#684ce9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#010a2d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e4bbd"/>
+      <stop offset="100%" stop-color="#02aafa"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#glow)"/>
+  <g stroke="#38e2f7" stroke-opacity="0.14" stroke-width="1">
+    <path d="M0 70 H800 M0 140 H800 M0 210 H800 M0 280 H800 M0 350 H800"/>
+    <path d="M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M600 0 V420 M700 0 V420"/>
+  </g>
+  <circle cx="620" cy="170" r="108" fill="none" stroke="#38e2f7" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="620" cy="170" r="74" fill="none" stroke="#684ce9" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="620" cy="170" r="38" fill="#02aafa" fill-opacity="0.22" stroke="#38e2f7" stroke-width="2"/>
+  <rect x="52" y="54" width="186" height="32" rx="16" fill="url(#pill)"/>
+  <text x="145" y="75" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">AI-NATIVE HACKATHON</text>
+  <text x="52" y="156" fill="#ffffff" font-family="Sora,Inter,Segoe UI,sans-serif" font-size="42" font-weight="800">VIETNAM AI</text>
+  <text x="52" y="206" fill="#38e2f7" font-family="Sora,Inter,Segoe UI,sans-serif" font-size="38" font-weight="800">INNOVATION 2026</text>
+  <text x="52" y="256" fill="#ccd8ff" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="500">1.500–2.000 AI Builders · hustly.space</text>
+  <rect x="52" y="302" width="144" height="6" rx="3" fill="url(#pill)"/>
+</svg>

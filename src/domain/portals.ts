@@ -11,8 +11,9 @@ export const portals: Record<
   },
   OPERATOR: {
     path: "/operator",
-    label: "BTC Operator",
-    description: "Xác minh bằng chứng và gửi đề xuất",
+    label: "Ban tổ chức (BTC)",
+    description:
+      "Phản hồi AI, lưu bộ nhớ Cache, tạo cuộc thi bằng Agent, kênh Discord & thống kê",
     username: "operator",
   },
   APPROVER: {
@@ -22,6 +23,7 @@ export const portals: Record<
     username: "approver",
   },
 };
+export const visibleLoginRoles: Role[] = ["PARTICIPANT", "OPERATOR"];
 export function portalHome(role: Role) {
   return portals[role].path;
 }

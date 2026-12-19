@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Role } from "../../domain/authority";
+import { visibleLoginRoles } from "../../domain/portals";
 import { isRegistrationEnabled } from "../../domain/account";
 import { RegisterForm } from "../../components/auth/register-form";
 
-const ALLOWED_ROLES = new Set<Role>(["PARTICIPANT", "OPERATOR", "APPROVER"]);
+const ALLOWED_ROLES = new Set<Role>(visibleLoginRoles);
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,11 @@ export default async function RegisterPage({
 }) {
   const { role } = await searchParams;
   const initialRole: Role =
-    role && ALLOWED_ROLES.has(role as Role) ? (role as Role) : "PARTICIPANT";
+    role === "APPROVER"
+      ? "OPERATOR"
+      : role && ALLOWED_ROLES.has(role as Role)
+        ? (role as Role)
+        : "PARTICIPANT";
   const enabled = isRegistrationEnabled();
 
   return (

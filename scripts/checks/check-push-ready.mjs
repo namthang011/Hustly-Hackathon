@@ -7,7 +7,7 @@ import { PDFParse } from "pdf-parse";
 
 const report = { at: new Date().toISOString(), candidatesScanned: 0, ignoredPrivatePaths: [], findings: [], deletedTrackedFiles: [] };
 const secrets = [];
-const secretKeys = /^(DATABASE_URL(?:_UNPOOLED)?|POSTGRES_URL(?:_NON_POOLING)?|GEMINI_API_KEY|DISCORD_WEBHOOK_URL|SESSION_SECRET|DEMO_\w+_PASSWORD_HASH)$/;
+const secretKeys = /^(DATABASE_URL(?:_UNPOOLED)?|POSTGRES_URL(?:_NON_POOLING)?|GEMINI_API_KEY|DISCORD_WEBHOOK_URL|DISCORD_BOT_TOKEN|RESEND_API_KEY|SESSION_SECRET|DEMO_\w+_PASSWORD_HASH)$/;
 for (const file of [".env.local", ".env.production.local"]) {
   if (!fs.existsSync(file)) continue;
   const env = parseEnv(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
@@ -21,6 +21,7 @@ const candidates = [...new Set(execFileSync("git", ["ls-files", "--cached", "--o
 const forbidden = /(?:^|\/)(?:\.env(?:\..*)?|demo-accounts\.local\.md|\.vercel|\.local-archive|\.local-reference)(?:\/|$)/;
 const patterns = [
   ["GOOGLE_API_KEY", /AIza[0-9A-Za-z_-]{30,}/],
+  ["RESEND_API_KEY", /\bre_[0-9A-Za-z_]{20,}\b/],
   ["DISCORD_WEBHOOK", /https:\/\/(?:discord|discordapp)\.com\/api\/(?:v\d+\/)?webhooks\/\d{15,}\/[A-Za-z0-9_-]{30,}/],
   ["PRIVATE_KEY", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
   ["BOOKLET_SHARED_ACCOUNT", /hustlytest(?:\d+|\[s[^\]]+\])@?/iu],

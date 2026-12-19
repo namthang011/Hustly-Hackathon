@@ -44,6 +44,7 @@ describe("Giao diện công bố và retry", () => {
           {
             id: "d",
             revisionId: "r",
+            channel: "DISCORD",
             status,
             error: null,
             attempts,
@@ -60,6 +61,45 @@ describe("Giao diện công bố và retry", () => {
         ),
       ).toBe(visible);
     }
+  });
+  it("hiển thị song song trạng thái và nút gửi lại cho kênh Email khi được điều phối", () => {
+    const data: PublicationData = {
+      revisions: [
+        {
+          id: "r",
+          revisionNo: 1,
+          content: "public",
+          publishedAt: new Date(0),
+        },
+      ],
+      deliveries: [
+        {
+          id: "d-discord",
+          revisionId: "r",
+          channel: "DISCORD",
+          status: "SENT",
+          error: null,
+          attempts: 1,
+          sentAt: new Date(0),
+        },
+        {
+          id: "d-email",
+          revisionId: "r",
+          channel: "EMAIL",
+          status: "FAILED",
+          error: "EMAIL_HTTP_500",
+          attempts: 1,
+          sentAt: null,
+        },
+      ],
+    };
+    const html = renderToStaticMarkup(
+      createElement(PublicationPanel, { ...base, status: "PUBLISHED", data }),
+    );
+    expect(html).toContain("Discord");
+    expect(html).toContain("Email");
+    expect(html).toContain("Gửi lại Email");
+    expect(html).not.toContain("Gửi lại Discord");
   });
   it("bản cũ có cảnh báo và link ổn định tới mới nhất, lịch sử giữ cả 2", () => {
     const snapshot = {
