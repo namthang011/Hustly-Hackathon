@@ -49,15 +49,19 @@ describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
     const mermaidBlocks = [...readme.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) =>
       m[1].trim(),
     );
-    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(3);
+    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(4);
 
-    for (const block of mermaidBlocks) {
-      const firstLine = block.split(/\r?\n/)[0].trim();
+    const headers = mermaidBlocks.map((block) => block.split(/\r?\n/)[0].trim());
+    for (const firstLine of headers) {
       expect(
         SUPPORTED_MERMAID_HEADERS.some((header) => firstLine.startsWith(header)),
         `Unsupported Mermaid header: ${firstLine}`,
       ).toBe(true);
     }
+    expect(headers.some((h) => h.startsWith("flowchart"))).toBe(true);
+    expect(headers.some((h) => h.startsWith("classDiagram"))).toBe(true);
+    expect(headers.some((h) => h.startsWith("sequenceDiagram"))).toBe(true);
+    expect(headers.some((h) => h.startsWith("stateDiagram"))).toBe(true);
   });
 
   it("không chứa mẫu secret hoặc mật khẩu tài khoản BTC trong README và docs", () => {

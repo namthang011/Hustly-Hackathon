@@ -57,7 +57,52 @@ Mọi quyền đều được kiểm tra ở server, không chỉ ẩn nút trê
 
 ## Sơ đồ UML & Luồng hoạt động
 
-### 1. Sơ đồ lớp đối tượng miền (UML Class Diagram)
+### 1. Sơ đồ khối luồng logic (Logic Block Diagram)
+
+Thể hiện đầy đủ các điểm rẽ nhánh, cổng kiểm định AI Harness và chặn vượt quyền trên server:
+
+```mermaid
+flowchart TD
+    A["Thí sinh gửi câu hỏi + xác nhận công khai/giả lập"] --> B["Server lưu Case (PENDING_VERIFICATION) + Claim (UNVERIFIED) vào DB"]
+    B --> C["Lấy RuleClause đang hiệu lực & gọi Gemini AI"]
+    C --> D{"AI khả dụng và trả JSON hợp lệ?"}
+
+    D -- "Không (lỗi/timeout/quota)" --> Q["Đưa vào Decision Queue (UNVERIFIED, AI_UNAVAILABLE)"]
+    D -- "Có" --> E["Server đối chiếu sourceId -> quote nguyên văn DB + kiểm hiệu lực"]
+    E --> F{"FAQ + VERIFIED + 0 claims + đủ trích dẫn hợp lệ?"}
+
+    F -- "Có" --> ANS["Trạng thái: ANSWERED (Trả lời hỗ trợ kèm trích dẫn điều khoản)"]
+    F -- "Không (UNVERIFIED / CONFLICTED)" --> Q
+
+    Q --> V["BTC Operator đối chiếu bằng chứng & lưu Verification cho từng Claim"]
+    V --> P["BTC Operator soạn Proposal (GRANT hoặc DENY) + chọn điều khoản"]
+    P --> PB{"Kiểm proposalBlocker"}
+
+    PB -- "Chưa xác minh đủ claim / GRANT khi còn UNVERIFIED / CONFLICTED thiếu xử lý" --> BLK["Chặn HTTP 409 — Trả về Operator bổ sung"]
+    BLK --> V
+    PB -- "Hợp lệ" --> PA["Lưu Proposal + clauseSnapshot -> Trạng thái: PENDING_APPROVAL"]
+
+    PA --> AP["BTC Approver xem hồ sơ & nhập quyết định + lý do bắt buộc"]
+    AP --> AC{"Approver khác Proposer và có lý do?"}
+    AC -- "Không" --> E403["Chặn HTTP 403 / 400"]
+    AC -- "Có" --> DEC{"Quyết định của Approver"}
+
+    DEC -- "REJECT (Từ chối)" --> Q
+    DEC -- "APPROVE (Duyệt)" --> APP["Trạng thái: APPROVED (Chưa công bố)"]
+
+    APP --> PUB["Approver tích xác nhận & bấm Phát hành"]
+    PUB --> REV["DB tạo PublishedRevision bất biến (Trigger chặn UPDATE/DELETE) + Delivery PENDING -> PUBLISHED"]
+    REV --> DSC["Gửi link /official/:caseId sang Discord Webhook"]
+    DSC --> DR{"Gửi thành công?"}
+    DR -- "Có" --> SENT["Delivery: SENT"]
+    DR -- "Lỗi mạng/429" --> FAIL["Delivery: FAILED (Approver retry tối đa 3 lần; bản công bố vẫn hiệu lực)"]
+
+    REV --> COR{"BTC cần đính chính?"}
+    COR -- "Có (Operator mở đính chính)" --> Q
+    COR -- "Không" --> END["Trang /official/:caseId công khai (lưu đủ lịch sử ?revision=1..N)"]
+```
+
+### 2. Sơ đồ lớp đối tượng miền (UML Class Diagram)
 
 Ánh xạ trực tiếp từ schema cơ sở dữ liệu ([src/server/db/schema.ts](src/server/db/schema.ts)) và logic miền ([src/domain/](src/domain)):
 
@@ -69,6 +114,13 @@ classDiagram
         +Role role
         +canReadCase(ownerId) Boolean
         +canAct(action, proposerId) Boolean
+    }
+
+    class TestAccount {
+        +UUID userId
+        +String username
+        +String passwordHash
+        +DateTime createdAt
     }
 
     class RuleClause {
@@ -163,6 +215,7 @@ classDiagram
         +DateTime sentAt
     }
 
+    User "1" --> "0..1" TestAccount : đăng ký tự tạo
     User "1" --> "0..*" Case : tạo câu hỏi
     User "1" --> "0..*" Verification : xác minh
     User "1" --> "0..*" Proposal : soạn đề xuất
@@ -180,7 +233,7 @@ classDiagram
     PublishedRevision "1" *-- "0..1" Delivery : gửi Discord
 ```
 
-### 2. Sơ đồ tuần tự xử lý & kiểm soát AI (UML Sequence Diagram)
+### 3. Sơ đồ tuần tự xử lý & kiểm soát AI (UML Sequence Diagram)
 
 Thể hiện đầy đủ luồng từ lúc thí sinh đặt câu hỏi, lớp Harness kiểm định AI, xác minh – phê duyệt 2 cấp cho tới phát hành và gửi link Discord:
 
@@ -231,7 +284,7 @@ sequenceDiagram
     end
 ```
 
-### 3. Sơ đồ máy trạng thái của một Ca (UML State Machine Diagram)
+### 4. Sơ đồ máy trạng thái của một Ca (UML State Machine Diagram)
 
 ```mermaid
 stateDiagram-v2
@@ -253,21 +306,32 @@ stateDiagram-v2
 
 ## Tài khoản demo & Dùng thử nhanh
 
+### Cách 1: Tự tạo tài khoản test mới (không cần xin mật khẩu)
+
+Nếu bạn chưa có mật khẩu của 3 tài khoản mặc định, mở trang **`/register`** (hoặc bấm **"Tạo tài khoản test mới"** ngay trên màn hình đăng nhập):
+
+- Chọn vai trò thử nghiệm: **Thí sinh** (`PARTICIPANT`), **BTC Operator** (`OPERATOR`), hoặc **BTC Approver** (`APPROVER`).
+- Tự đặt tên hiển thị, tên đăng nhập (3–32 ký tự, khác 3 tên mặc định) và mật khẩu (≥ 8 ký tự).
+- Mật khẩu được băm bằng `scrypt` và lưu trong bảng `test_accounts`; mọi quyền vẫn bị khóa chặt ở server theo vai trò đã chọn (có thể tắt tính năng này bằng biến môi trường `ALLOW_TEST_ACCOUNT_REGISTRATION=false`).
+
+### Cách 2: Dùng 3 tài khoản demo mặc định
+
 Mở **3 browser profile** (hoặc 3 trình duyệt riêng) để giữ 3 phiên đăng nhập đồng thời:
 
-| Vai trò | Username | Link public | Link local |
+| Vai trò | Username mặc định | Link đăng nhập public | Link local |
 |---|---|---|---|
 | Thí sinh | `participant` | [/participant/login](https://hustly-liveops-demo.vercel.app/participant/login) | `http://localhost:3000/participant/login` |
 | BTC Operator | `operator` | [/operator/login](https://hustly-liveops-demo.vercel.app/operator/login) | `http://localhost:3000/operator/login` |
 | BTC Approver | `approver` | [/approver/login](https://hustly-liveops-demo.vercel.app/approver/login) | `http://localhost:3000/approver/login` |
+| Tự tạo tài khoản | *(tự đặt)* | — *(cần deploy nhánh này + migrate `0001_test_accounts`)* | `http://localhost:3000/register` |
 
-**Cách lấy mật khẩu (không lưu mật khẩu thật trong Git để tránh lộ quyền `approver`/spam webhook & quota):**
-- **Bản public Vercel:** Chủ dự án cấp riêng mật khẩu 3 tài khoản cho người thử/ban giám khảo.
-- **Môi trường local / Docker:** Chạy lệnh sinh 3 mật khẩu ngẫu nhiên cục bộ:
+**Lưu ý bảo mật mật khẩu (theo Mục 5 [agent.md](agent.md)):**
+- Mật khẩu thật của 3 tài khoản mặc định trên bản public Vercel **không được commit vào Git** để tránh lộ quyền `approver`, spam Discord webhook hoặc làm cạn quota Gemini.
+- Trên **local / Docker**, chạy lệnh sau để tự sinh 3 mật khẩu ngẫu nhiên cục bộ:
   ```bash
   npm run demo:accounts
   ```
-  Script sẽ tự ghi hash `scrypt` vào `.env.local` và lưu bảng mật khẩu vào `demo-accounts.local.md` (cả hai file đều nằm trong `.gitignore`). Khởi động lại server/container sau khi sinh tài khoản.
+  Script tự ghi hash `scrypt` vào `.env.local` và xuất bảng mật khẩu vào `demo-accounts.local.md` (đều nằm trong `.gitignore`). Khởi động lại server/container sau khi sinh tài khoản.
 
 Xem kịch bản bấm thử chi tiết tại **[docs/DEMO.md](docs/DEMO.md)**.
 
