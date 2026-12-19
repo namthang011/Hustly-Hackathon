@@ -1,5 +1,5 @@
-import { currentUser } from "../server/auth";
-import { AppShell } from "../components/app-shell";
+import { currentUser } from "../server/auth/auth";
+import { AppShell } from "../components/layout/app-shell";
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {

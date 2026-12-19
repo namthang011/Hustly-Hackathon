@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { currentUser } from "../../../server/auth";
-import { sameOrigin, HttpError, errorResponse } from "../../../server/http";
-import { importRules, listRules, requireRuleOperator } from "../../../server/rules";
+import { currentUser } from "../../../server/auth/auth";
+import { sameOrigin, HttpError, errorResponse } from "../../../server/http/http";
+import { importRules, listRules, requireRuleOperator } from "../../../server/services/rules";
 export async function GET() {
   try {
     const actor = await currentUser();

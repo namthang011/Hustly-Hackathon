@@ -10,10 +10,11 @@
     "lint": "eslint .",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts",
-    "demo:accounts": "node scripts/setup-demo-accounts.mjs",
-    "check:push": "node scripts/check-push-ready.mjs"
+    "db:migrate": "tsx scripts/db/migrate.ts",
+    "db:seed": "tsx scripts/db/seed.ts",
+    "demo:accounts": "node scripts/db/setup-demo-accounts.mjs",
+    "check:push": "node scripts/checks/check-push-ready.mjs",
+    "benchmark:adversarial": "node scripts/benchmark/run-adversarial-benchmark.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",

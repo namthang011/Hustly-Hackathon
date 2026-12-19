@@ -1,17 +1,36 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { authenticate } from "../../../../server/credentials";
+import { authenticate } from "../../../../server/auth/credentials";
 import { portalHome } from "../../../../domain/portals";
 import {
   signSession,
   sessionSecret,
   SESSION_COOKIE,
   SESSION_TTL,
-} from "../../../../server/session";
-import { sameOrigin, errorResponse, HttpError } from "../../../../server/http";
+} from "../../../../server/auth/session";
+import {
+  sameOrigin,
+  requestProtocol,
+  errorResponse,
+  HttpError,
+} from "../../../../server/http/http";
+import { checkRateLimit, clientAddress } from "../../../../server/http/rate-limit";
+const LOGIN_RATE_LIMIT = { limit: 20, windowMs: 5 * 60 * 1000 };
 export async function POST(request: Request) {
   try {
     sameOrigin(request);
+    const limit = checkRateLimit(
+      `login:${clientAddress(request)}`,
+      LOGIN_RATE_LIMIT,
+    );
+    if (!limit.allowed)
+      return Response.json(
+        { error: "Quá nhiều lần thử đăng nhập. Vui lòng thử lại sau ít phút." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) },
+        },
+      );
     const text = await request.text();
     if (text.length > 4000) throw new HttpError(413, "Nội dung quá dài.");
     let raw: unknown;
@@ -55,7 +74,7 @@ export async function POST(request: Request) {
     (await cookies()).set(SESSION_COOKIE, signSession(user.id, secret), {
       httpOnly: true,
       sameSite: "lax",
-      secure: new URL(request.url).protocol === "https:",
+      secure: requestProtocol(request) === "https:",
       path: "/",
       maxAge: SESSION_TTL,
     });

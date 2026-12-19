@@ -1,7 +1,7 @@
-import { currentUser } from "../../../../server/auth";
-import { sameOrigin, HttpError, errorResponse } from "../../../../server/http";
-import { requireRuleOperator } from "../../../../server/rules";
-import { previewRuleFile } from "../../../../server/rule-files";
+import { currentUser } from "../../../../server/auth/auth";
+import { sameOrigin, HttpError, errorResponse } from "../../../../server/http/http";
+import { requireRuleOperator } from "../../../../server/services/rules";
+import { previewRuleFile } from "../../../../server/services/rule-files";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {

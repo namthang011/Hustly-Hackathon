@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { currentUser } from "../server/auth";
+import { currentUser } from "../server/auth/auth";
 import { portals, portalHome } from "../domain/portals";
-import { Icon } from "../components/icon";
+import { Icon } from "../components/layout/icon";
 export default async function Home() {
   const actor = await currentUser();
   if (actor) redirect(portalHome(actor.role));

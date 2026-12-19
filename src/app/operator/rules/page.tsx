@@ -1,6 +1,6 @@
-import { requirePortal } from "../../../server/auth";
-import { listRules } from "../../../server/rules";
-import { RuleManager } from "../../../components/rule-manager";
+import { requirePortal } from "../../../server/auth/auth";
+import { listRules } from "../../../server/services/rules";
+import { RuleManager } from "../../../components/rules/rule-manager";
 export default async function RulesPage() {
   const actor = await requirePortal("OPERATOR");
   let rules: Awaited<ReturnType<typeof listRules>>;

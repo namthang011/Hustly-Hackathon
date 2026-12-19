@@ -8,8 +8,13 @@ export function connectDb() {
   });
   return { db: drizzle(sql), sql };
 }
-let connection: ReturnType<typeof connectDb> | undefined;
+type DbConnection = ReturnType<typeof connectDb>;
+
+const runtime = globalThis as typeof globalThis & {
+  liveopsDbConnection?: DbConnection;
+};
+
 export function getDb() {
-  connection ??= connectDb();
-  return connection.db;
+  runtime.liveopsDbConnection ??= connectDb();
+  return runtime.liveopsDbConnection.db;
 }

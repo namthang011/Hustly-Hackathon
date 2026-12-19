@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { requireUser } from "../../../server/auth";
+import { requireUser } from "../../../server/auth/auth";
 import { portalCase } from "../../../domain/portals";
 export default async function Detail({
   params,

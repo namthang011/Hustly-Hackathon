@@ -1,7 +1,7 @@
-import { requirePortal } from "../../server/auth";
-import { listCases } from "../../server/cases";
+import { requirePortal } from "../../server/auth/auth";
+import { listCases } from "../../server/services/cases";
 import Link from "next/link";
-import { CaseList, type CaseRow } from "../../components/case-list";
+import { CaseList, type CaseRow } from "../../components/cases/case-list";
 export default async function Participant() {
   const actor = await requirePortal("PARTICIPANT");
   let items: CaseRow[] = [];

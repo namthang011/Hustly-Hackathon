@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { notFound } from "next/navigation";
-import { publicDecision } from "../../../server/publish";
-import { OfficialDecision } from "../../../components/official-decision";
+import { publicDecision } from "../../../server/services/publish";
+import { OfficialDecision } from "../../../components/workflow/official-decision";
 export const dynamic = "force-dynamic";
 export default async function Official({
   params,

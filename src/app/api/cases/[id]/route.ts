@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { currentUser } from "../../../../server/auth";
-import { caseDetail } from "../../../../server/cases";
-import { errorResponse, HttpError } from "../../../../server/http";
+import { currentUser } from "../../../../server/auth/auth";
+import { caseDetail } from "../../../../server/services/cases";
+import { errorResponse, HttpError } from "../../../../server/http/http";
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },

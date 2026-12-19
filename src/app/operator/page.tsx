@@ -1,4 +1,4 @@
-import { StaffDashboard } from "../../components/staff-dashboard";
+import { StaffDashboard } from "../../components/cases/staff-dashboard";
 export default function Operator() {
   return <StaffDashboard role="OPERATOR" />;
 }

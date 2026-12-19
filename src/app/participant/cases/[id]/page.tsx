@@ -1,4 +1,4 @@
-import { CaseDetailPage } from "../../../../components/case-detail-page";
+import { CaseDetailPage } from "../../../../components/cases/case-detail-page";
 export default async function Detail({
   params,
 }: {

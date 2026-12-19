@@ -1,4 +1,4 @@
-import { PortalLogin } from "../../../components/portal-login";
+import { PortalLogin } from "../../../components/auth/portal-login";
 export default function Login() {
   return <PortalLogin role="APPROVER" />;
 }
