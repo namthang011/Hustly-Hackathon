@@ -87,13 +87,22 @@ function assertBtcRole(actor: Actor) {
 
 export function toSafeDiscordChannel(
   row: typeof discordChannels.$inferSelect,
+  fallbackInviteUrl?: string | null,
 ): SafeDiscordChannel {
+  const isPlaceholder =
+    row.inviteUrl === "https://discord.com/channels/@me" ||
+    row.inviteUrl === "https://discord.gg/hustly-liveops";
+  const resolvedInviteUrl =
+    isPlaceholder && fallbackInviteUrl && isAllowedDiscordInvite(fallbackInviteUrl)
+      ? fallbackInviteUrl
+      : row.inviteUrl;
+
   return {
     id: row.id,
     name: row.name,
     category: row.category,
     description: row.description,
-    inviteUrl: row.inviteUrl,
+    inviteUrl: resolvedInviteUrl,
     hasWebhook: Boolean(row.webhookUrl || process.env.DISCORD_WEBHOOK_URL),
     autoAnnounce: row.autoAnnounce,
     active: row.active,
@@ -111,13 +120,32 @@ export async function listDiscordChannels(options?: {
       ? await db
           .select()
           .from(discordChannels)
-          .orderBy(desc(discordChannels.autoAnnounce), discordChannels.createdAt)
+          .orderBy(desc(discordChannels.createdAt))
       : await db
           .select()
           .from(discordChannels)
           .where(eq(discordChannels.active, true))
-          .orderBy(desc(discordChannels.autoAnnounce), discordChannels.createdAt);
-    return rows.map(toSafeDiscordChannel);
+          .orderBy(desc(discordChannels.createdAt));
+
+    const realInviteRow = rows.find(
+      (r) =>
+        r.inviteUrl.startsWith("https://discord.gg/") &&
+        r.inviteUrl !== "https://discord.gg/hustly-liveops",
+    );
+    const fallbackInvite =
+      process.env.DISCORD_INVITE_URL?.trim() || realInviteRow?.inviteUrl || null;
+
+    // Sort Bot-created / real discord.gg channels first so participants see live channels immediately
+    const sorted = [...rows].sort((a, b) => {
+      const aBot = a.lastStatus === "BOT_CREATED" ? 1 : 0;
+      const bBot = b.lastStatus === "BOT_CREATED" ? 1 : 0;
+      if (aBot !== bBot) return bBot - aBot;
+      const aAuto = a.autoAnnounce ? 1 : 0;
+      const bAuto = b.autoAnnounce ? 1 : 0;
+      return bAuto - aAuto;
+    });
+
+    return sorted.map((row) => toSafeDiscordChannel(row, fallbackInvite));
   } catch {
     return [];
   }

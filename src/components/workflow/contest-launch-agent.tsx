@@ -125,7 +125,7 @@ export function ContestLaunchAgent({
     setRestrictionsNotes(
       "Không sử dụng dữ liệu cá nhân thật chưa ẩn danh; mỗi đội chỉ dùng tối đa 01 tài khoản API chính thức; nghiêm cấm nộp sản phẩm đã đạt giải nhất/nhì ở cuộc thi khác.",
     );
-    setDiscordInviteBaseUrl("https://discord.gg/hustly-liveops");
+    setDiscordInviteBaseUrl("");
     setOrganizerEmailsText(
       "btc.truongban@gmail.com\nbtc.kythuat@gmail.com, btc.truyenthong@gmail.com",
     );
