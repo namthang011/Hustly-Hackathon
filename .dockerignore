@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env*
+demo-accounts.local.md
+docs/testing
+.local-archive
+.local-reference
+.vercel
+*.log
+coverage
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

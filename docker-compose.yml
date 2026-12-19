@@ -1,0 +1,61 @@
+# Local Docker Compose stack for Hustly LiveOps.
+# All default credentials below are LOCAL DOCKER DEV ONLY — never reuse in production.
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hustly
+      # LOCAL DOCKER DEV ONLY — override via POSTGRES_PASSWORD in your environment
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hustly_local_dev_only}
+      POSTGRES_DB: hustly
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - hustly-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hustly -d hustly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+    profiles:
+      - tools
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # LOCAL DOCKER DEV ONLY — connects to the local postgres container
+      DATABASE_URL: postgresql://hustly:${POSTGRES_PASSWORD:-hustly_local_dev_only}@postgres:5432/hustly
+    command: ["sh", "-c", "npm run db:migrate && npm run db:seed"]
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      # LOCAL DOCKER DEV ONLY — points the app container at the local postgres service
+      DATABASE_URL: postgresql://hustly:${POSTGRES_PASSWORD:-hustly_local_dev_only}@postgres:5432/hustly
+      APP_URL: http://localhost:3000
+      # LOCAL DOCKER DEV ONLY — must be >= 32 characters; override with a real secret in production
+      SESSION_SECRET: ${SESSION_SECRET:-local-docker-dev-session-secret-change-me-32chars}
+
+volumes:
+  hustly-postgres-data:
