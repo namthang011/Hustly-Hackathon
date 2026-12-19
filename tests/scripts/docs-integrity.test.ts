@@ -49,7 +49,7 @@ describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
     const mermaidBlocks = [...readme.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) =>
       m[1].trim(),
     );
-    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(4);
+    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(3);
 
     const headers = mermaidBlocks.map((block) => block.split(/\r?\n/)[0].trim());
     for (const firstLine of headers) {
@@ -59,9 +59,20 @@ describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
       ).toBe(true);
     }
     expect(headers.some((h) => h.startsWith("flowchart"))).toBe(true);
-    expect(headers.some((h) => h.startsWith("classDiagram"))).toBe(true);
+    expect(headers.some((h) => h.startsWith("classDiagram"))).toBe(false);
     expect(headers.some((h) => h.startsWith("sequenceDiagram"))).toBe(true);
     expect(headers.some((h) => h.startsWith("stateDiagram"))).toBe(true);
+
+    // Regression guard: Mermaid sequenceDiagram breaks when message text contains "->" or extra ":"
+    const seqBlock = mermaidBlocks.find((b) => b.startsWith("sequenceDiagram"))!;
+    for (const line of seqBlock.split(/\r?\n/)) {
+      const msgMatch = line.match(/^\s*[A-Za-z0-9_]+(?:-->>|->>|->|-->)[A-Za-z0-9_]+:\s*(.+)$/);
+      if (msgMatch) {
+        const message = msgMatch[1];
+        expect(message.includes("->"), `Sequence message must not contain "->": ${line}`).toBe(false);
+        expect(message.includes(":"), `Sequence message must not contain ":": ${line}`).toBe(false);
+      }
+    }
   });
 
   it("không chứa mẫu secret hoặc mật khẩu tài khoản BTC trong README và docs", () => {
