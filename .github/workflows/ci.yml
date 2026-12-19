@@ -41,6 +41,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Benchmark harness dry-run
+        run: npm run benchmark:adversarial -- --dry-run
+
       - name: Push readiness scan
         run: npm run check:push
 
@@ -95,151 +98,11 @@ jobs:
       - name: Build application
         run: npm run build
 
-      - name: Start server and run functional checks
+      - name: Start server and run full E2E functional checks
         run: |
           set -euo pipefail
           npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/next-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
 
-          node - <<'EOF'
-          const fs = require("node:fs");
-          const assert = require("node:assert/strict");
-
-          const baseUrl = "http://127.0.0.1:3000";
-          const fakeUuid = "00000000-0000-4000-8000-000000000001";
-
-          async function waitForHealth() {
-            const deadline = Date.now() + 30_000;
-            while (Date.now() < deadline) {
-              try {
-                const res = await fetch(`${baseUrl}/api/health`);
-                if (res.status === 200) {
-                  const data = await res.json();
-                  if (data.status === "ok" && data.database === "ok") {
-                    return data;
-                  }
-                }
-              } catch {
-                // Server not listening yet
-              }
-              await new Promise((r) => setTimeout(r, 500));
-            }
-            throw new Error("Timed out waiting for /api/health to report database: ok");
-          }
-
-          function readDemoCredentials() {
-            const lines = fs
-              .readFileSync("demo-accounts.local.md", "utf8")
-              .split("\n")
-              .map((line) => line.split("|").map((cell) => cell.trim()));
-            const creds = {};
-            for (const row of lines) {
-              if (["participant", "operator", "approver"].includes(row[3]) && row[4]) {
-                creds[row[3]] = row[4];
-              }
-            }
-            for (const role of ["participant", "operator", "approver"]) {
-              assert.ok(creds[role], `Missing ephemeral CI credential for ${role}`);
-            }
-            return creds;
-          }
-
-          async function login(username, password) {
-            const res = await fetch(`${baseUrl}/api/auth/login`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Origin: baseUrl,
-              },
-              body: JSON.stringify({ username, password }),
-            });
-            assert.equal(res.status, 200, `Login failed for ${username} (status ${res.status})`);
-            const setCookies = res.headers.getSetCookie();
-            const sessionCookie = setCookies
-              .map((c) => c.split(";")[0])
-              .find((c) => c.startsWith("liveops_session="));
-            assert.ok(sessionCookie, `Missing session cookie for ${username}`);
-            return sessionCookie;
-          }
-
-          async function main() {
-            // a) GET /api/health returns 200 and database === "ok"
-            const health = await waitForHealth();
-            assert.equal(health.status, "ok");
-            assert.equal(health.database, "ok");
-            console.log("PASS: GET /api/health -> 200 (database: ok)");
-
-            // b) POST /api/cases without session returns 401
-            const unauthCase = await fetch(`${baseUrl}/api/cases`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Origin: baseUrl,
-              },
-              body: JSON.stringify({ question: "Unauthorized test question" }),
-            });
-            assert.equal(unauthCase.status, 401, "Expected 401 for unauthenticated POST /api/cases");
-            console.log("PASS: Unauthenticated POST /api/cases -> 401");
-
-            // c) Login works for participant, operator, approver
-            const creds = readDemoCredentials();
-            const participantCookie = await login("participant", creds.participant);
-            const operatorCookie = await login("operator", creds.operator);
-            const approverCookie = await login("approver", creds.approver);
-            assert.ok(approverCookie);
-            console.log("PASS: Login succeeded for participant, operator, approver");
-
-            // d) RBAC checks
-            const participantVerify = await fetch(`${baseUrl}/api/cases/${fakeUuid}/verify`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Origin: baseUrl,
-                Cookie: participantCookie,
-              },
-              body: JSON.stringify({}),
-            });
-            assert.equal(participantVerify.status, 403, "Expected 403 for participant verify");
-            console.log("PASS: Participant POST /api/cases/:id/verify -> 403");
-
-            const operatorPublish = await fetch(`${baseUrl}/api/proposals/${fakeUuid}/publish`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Origin: baseUrl,
-                Cookie: operatorCookie,
-              },
-              body: JSON.stringify({}),
-            });
-            assert.equal(operatorPublish.status, 403, "Expected 403 for operator publish");
-            console.log("PASS: Operator POST /api/proposals/:id/publish -> 403");
-
-            const participantRules = await fetch(`${baseUrl}/api/rules`, {
-              headers: { Cookie: participantCookie },
-            });
-            assert.equal(participantRules.status, 403, "Expected 403 for participant GET /api/rules");
-            console.log("PASS: Participant GET /api/rules -> 403");
-
-            const operatorRules = await fetch(`${baseUrl}/api/rules`, {
-              headers: { Cookie: operatorCookie },
-            });
-            assert.equal(operatorRules.status, 200, "Expected 200 for operator GET /api/rules");
-            const rulesJson = await operatorRules.json();
-            assert.ok(
-              Array.isArray(rulesJson.clauses) && rulesJson.clauses.length >= 7,
-              `Expected >= 7 seeded clauses, got ${rulesJson.clauses?.length}`,
-            );
-            console.log(`PASS: Operator GET /api/rules -> 200 (${rulesJson.clauses.length} clauses)`);
-
-            // e) GET / returns 200
-            const home = await fetch(`${baseUrl}/`);
-            assert.equal(home.status, 200, `Expected 200 for GET /, got ${home.status}`);
-            console.log("PASS: GET / -> 200");
-          }
-
-          main().catch((err) => {
-            console.error(err);
-            process.exit(1);
-          });
-          EOF
+          DEMO_BASE_URL="http://127.0.0.1:3000" node scripts/checks/check-ci-functional.mjs

@@ -1,0 +1,76 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const DOC_FILES = [
+  "README.md",
+  "docs/DEMO.md",
+  "docs/LOCAL_SETUP.md",
+  "docs/DEPLOYMENT.md",
+  "docs/testing/README.md",
+];
+
+const SUPPORTED_MERMAID_HEADERS = [
+  "classDiagram",
+  "sequenceDiagram",
+  "stateDiagram-v2",
+  "stateDiagram",
+  "flowchart",
+  "graph",
+  "erDiagram",
+];
+
+describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
+  it("mọi liên kết nội bộ trong README và docs đều trỏ tới file tồn tại", () => {
+    const missing: string[] = [];
+    for (const file of DOC_FILES) {
+      const content = fs.readFileSync(file, "utf8");
+      for (const match of content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+        const target = match[1].trim();
+        if (target.startsWith("http://") || target.startsWith("https://") || target.startsWith("#")) {
+          continue;
+        }
+        const cleanTarget = target.split("#")[0];
+        if (!cleanTarget) continue;
+        const resolved = path.resolve(path.dirname(file), cleanTarget);
+        if (!fs.existsSync(resolved)) {
+          missing.push(`${file} -> ${target}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("các khối mã và sơ đồ Mermaid trong README đóng mở cân đối và đúng loại hỗ trợ", () => {
+    const readme = fs.readFileSync("README.md", "utf8");
+    const fenceCount = (readme.match(/```/g) ?? []).length;
+    expect(fenceCount % 2).toBe(0);
+
+    const mermaidBlocks = [...readme.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) =>
+      m[1].trim(),
+    );
+    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(3);
+
+    for (const block of mermaidBlocks) {
+      const firstLine = block.split(/\r?\n/)[0].trim();
+      expect(
+        SUPPORTED_MERMAID_HEADERS.some((header) => firstLine.startsWith(header)),
+        `Unsupported Mermaid header: ${firstLine}`,
+      ).toBe(true);
+    }
+  });
+
+  it("không chứa mẫu secret hoặc mật khẩu tài khoản BTC trong README và docs", () => {
+    const forbiddenPatterns = [
+      /AIza[0-9A-Za-z_-]{30,}/,
+      /https:\/\/(?:discord|discordapp)\.com\/api\/(?:v\d+\/)?webhooks\/\d{15,}\/[A-Za-z0-9_-]{30,}/,
+      /hustlytest(?:\d+|\[s[^\]]+\])@?/iu,
+    ];
+    for (const file of DOC_FILES) {
+      const content = fs.readFileSync(file, "utf8");
+      for (const pattern of forbiddenPatterns) {
+        expect(pattern.test(content), `Forbidden pattern ${pattern} matched in ${file}`).toBe(false);
+      }
+    }
+  });
+});
