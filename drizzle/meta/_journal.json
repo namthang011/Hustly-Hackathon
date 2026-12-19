@@ -8,6 +8,13 @@
       "when": 1797532656707,
       "tag": "0000_square_warbound",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797659000000,
+      "tag": "0001_test_accounts",
+      "breakpoints": true
     }
   ]
 }

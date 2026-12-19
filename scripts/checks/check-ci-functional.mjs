@@ -76,11 +76,11 @@ async function main() {
   const health = await waitForHealth();
   assert.equal(health.status, "ok");
   assert.equal(health.database, "ok");
-  console.log("PASS [1/11]: GET /api/health -> 200 (database: ok)");
+  console.log("PASS [1/12]: GET /api/health -> 200 (database: ok)");
 
   const homeRes = await fetch(`${BASE_URL}/`);
   assert.equal(homeRes.status, 200);
-  console.log("PASS [2/11]: GET / -> 200");
+  console.log("PASS [2/12]: GET / -> 200");
 
   // 2. Unauthenticated rejection
   const unauthCase = await apiJson("POST", "/api/cases", {
@@ -89,14 +89,14 @@ async function main() {
   assert.equal(unauthCase.status, 401);
   const unauthRules = await apiJson("GET", "/api/rules");
   assert.equal(unauthRules.status, 401);
-  console.log("PASS [3/11]: Unauthenticated endpoints rejected with 401");
+  console.log("PASS [3/12]: Unauthenticated endpoints rejected with 401");
 
   // 3. Authenticate all 3 roles
   const creds = readDemoCredentials();
   const participantCookie = await login("participant", creds.participant);
   const operatorCookie = await login("operator", creds.operator);
   const approverCookie = await login("approver", creds.approver);
-  console.log("PASS [4/11]: Login succeeded for participant, operator, approver");
+  console.log("PASS [4/12]: Login succeeded for participant, operator, approver");
 
   // 4. RBAC checks across all 3 roles
   assert.equal((await apiJson("POST", `/api/cases/${FAKE_UUID}/verify`, { cookie: participantCookie, body: {} })).status, 403);
@@ -110,7 +110,7 @@ async function main() {
   assert.ok(Array.isArray(rulesRes.data?.clauses) && rulesRes.data.clauses.length >= 7);
   const exceptionClause = rulesRes.data.clauses.find((c) => c.code === "EXCEPTION");
   assert.ok(exceptionClause, "Seeded EXCEPTION clause missing");
-  console.log(`PASS [5/11]: RBAC enforced & Operator loaded ${rulesRes.data.clauses.length} seeded clauses`);
+  console.log(`PASS [5/12]: RBAC enforced & Operator loaded ${rulesRes.data.clauses.length} seeded clauses`);
 
   // 5. Participant creates case (without Gemini key in CI -> fail-safe PENDING_VERIFICATION / UNVERIFIED)
   const created = await apiJson("POST", "/api/cases", {
@@ -129,7 +129,7 @@ async function main() {
   assert.equal(detail.data.item.status, "PENDING_VERIFICATION");
   assert.equal(detail.data.item.evidenceStatus, "UNVERIFIED");
   assert.ok(detail.data.claims.length >= 1, "Expected at least one UNVERIFIED claim");
-  console.log("PASS [6/11]: Participant created case; AI fail-safe queued UNVERIFIED claim");
+  console.log("PASS [6/12]: Participant created case; AI fail-safe queued UNVERIFIED claim");
 
   // 6. Operator blocked from GRANT before verifying claim
   const blockedGrant = await apiJson("POST", `/api/cases/${caseId}/proposals`, {
@@ -157,7 +157,7 @@ async function main() {
     });
     assert.equal(verifyRes.status, 201);
   }
-  console.log("PASS [7/11]: Harness blocked unverified GRANT (409) and recorded Operator verification");
+  console.log("PASS [7/12]: Harness blocked unverified GRANT (409) and recorded Operator verification");
 
   // 7. Operator creates Proposal #1 -> Approver must provide reason -> Approver rejects -> returns to PENDING_VERIFICATION
   const proposal1 = await apiJson("POST", `/api/cases/${caseId}/proposals`, {
@@ -185,7 +185,7 @@ async function main() {
 
   const afterReject = await apiJson("GET", `/api/cases/${caseId}`, { cookie: operatorCookie });
   assert.equal(afterReject.data.item.status, "PENDING_VERIFICATION");
-  console.log("PASS [8/11]: Approver rejection requires reason and returns case to PENDING_VERIFICATION");
+  console.log("PASS [8/12]: Approver rejection requires reason and returns case to PENDING_VERIFICATION");
 
   // 8. Operator creates Proposal #2 -> Approver approves -> Approver publishes Revision 1
   const rev1Content = "[CI TEST — GIẢ LẬP] Chấp thuận nộp muộn 2 phút cho ca CI (Revision 1).";
@@ -219,7 +219,7 @@ async function main() {
     body: { confirmPublic: true },
   });
   assert.equal(duplicatePublish.status, 409);
-  console.log("PASS [9/11]: Approver published Revision 1 and duplicate publish blocked (409)");
+  console.log("PASS [9/12]: Approver published Revision 1 and duplicate publish blocked (409)");
 
   // 9. Public decision page (anonymous) renders approved content and hides internal audit notes
   const publicRes1 = await fetch(`${BASE_URL}/official/${caseId}`);
@@ -228,7 +228,7 @@ async function main() {
   assert.ok(publicHtml1.includes(rev1Content), "Public page missing Revision 1 content");
   assert.ok(!publicHtml1.includes(internalSourceSecret), "Public page leaked internal verification source");
   assert.ok(!publicHtml1.includes("CI_INTERNAL_APPROVE_REASON"), "Public page leaked internal approval reason");
-  console.log("PASS [10/11]: Public /official/:caseId renders Revision 1 without internal data leaks");
+  console.log("PASS [10/12]: Public /official/:caseId renders Revision 1 without internal data leaks");
 
   // 10. Correction flow -> Revision 2 while Revision 1 stays immutable and readable
   const correctionRes = await apiJson("POST", `/api/cases/${caseId}/correction`, {
@@ -268,7 +268,43 @@ async function main() {
   const publicRev2 = await (await fetch(`${BASE_URL}/official/${caseId}?revision=2`)).text();
   assert.ok(publicRev1.includes(rev1Content), "Revision 1 history missing");
   assert.ok(publicRev2.includes(rev2Content), "Revision 2 content missing");
-  console.log("PASS [11/11]: Correction created immutable Revision 2 while preserving Revision 1");
+  console.log("PASS [11/12]: Correction created immutable Revision 2 while preserving Revision 1");
+
+  // 11. Self-service test account registration + login + RBAC
+  const customUsername = `ci_op_${Date.now()}`;
+  const customPassword = "CiTestPassword123!";
+  const registerRes = await fetch(`${BASE_URL}/api/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: BASE_URL },
+    body: JSON.stringify({
+      username: customUsername,
+      name: "CI Operator Tự Tạo",
+      role: "OPERATOR",
+      password: customPassword,
+      confirmTestOnly: true,
+    }),
+  });
+  assert.equal(registerRes.status, 201, `Expected 201 on register, got ${registerRes.status}`);
+  const registerData = await registerRes.json();
+  assert.equal(registerData.redirect, "/operator");
+
+  // Duplicate username must fail with 409
+  const duplicateReg = await apiJson("POST", "/api/auth/register", {
+    body: {
+      username: customUsername,
+      name: "Duplicate",
+      role: "OPERATOR",
+      password: customPassword,
+      confirmTestOnly: true,
+    },
+  });
+  assert.equal(duplicateReg.status, 409, "Expected 409 on duplicate test account username");
+
+  // Re-login with newly created DB test account & verify OPERATOR RBAC
+  const customCookie = await login(customUsername, customPassword);
+  assert.equal((await apiJson("GET", "/api/rules", { cookie: customCookie })).status, 200);
+  assert.equal((await apiJson("POST", `/api/proposals/${FAKE_UUID}/publish`, { cookie: customCookie, body: {} })).status, 403);
+  console.log("PASS [12/12]: Self-service test account registration, re-login, and RBAC verified");
 }
 
 main().catch((error) => {

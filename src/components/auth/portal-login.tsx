@@ -21,6 +21,10 @@ export async function PortalLogin({ role }: { role: Role }) {
           </p>
         )}
         <LoginForm role={role} />
+        <p className="muted">
+          Chưa có mật khẩu?{" "}
+          <Link href={`/register?role=${role}`}>Tạo tài khoản test mới →</Link>
+        </p>
       </section>
     </main>
   );

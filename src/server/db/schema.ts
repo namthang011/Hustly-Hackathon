@@ -30,6 +30,18 @@ export const users = pgTable("users", {
   name: text().notNull(),
   role: role().notNull(),
 });
+export const testAccounts = pgTable(
+  "test_accounts",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id),
+    username: text().notNull(),
+    passwordHash: text("password_hash").notNull(),
+    createdAt: created(),
+  },
+  (t) => [uniqueIndex("test_accounts_username_unique").on(t.username)],
+);
 export const ruleClauses = pgTable("rule_clauses", {
   id: uuid().primaryKey(),
   code: text().notNull(),

@@ -34,6 +34,10 @@ export default async function Home() {
           </Link>
         ))}
       </div>
+      <p className="muted">
+        Chưa có mật khẩu demo?{" "}
+        <Link href="/register">Tự tạo tài khoản test mới →</Link>
+      </p>
     </main>
   );
 }

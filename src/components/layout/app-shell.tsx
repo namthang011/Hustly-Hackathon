@@ -17,7 +17,10 @@ export function AppShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const [light, setLight] = useState(false);
   const withSidebar =
-    !!actor && !path.endsWith("/login") && !path.startsWith("/official/");
+    !!actor &&
+    !path.endsWith("/login") &&
+    path !== "/register" &&
+    !path.startsWith("/official/");
   const home = actor ? portalHome(actor.role) : "/";
   const links: { href: string; label: string; icon: IconName }[] = actor
     ? [

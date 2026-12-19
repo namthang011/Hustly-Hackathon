@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
+import { RESERVED_USERNAMES } from "../../../../domain/account";
 import { authenticate } from "../../../../server/auth/credentials";
 import { portalHome } from "../../../../domain/portals";
 import {
@@ -48,14 +49,18 @@ export async function POST(request: Request) {
       .safeParse(raw);
     if (!body.success)
       throw new HttpError(400, "Nhập tên đăng nhập và mật khẩu hợp lệ.");
+    const isBuiltInDemo = RESERVED_USERNAMES.includes(
+      body.data.username.toLowerCase(),
+    );
     if (
+      isBuiltInDemo &&
       !["PARTICIPANT", "OPERATOR", "APPROVER"].every(
         (role) => process.env[`DEMO_${role}_PASSWORD_HASH`],
       )
     )
       throw new HttpError(
         503,
-        "Chưa tạo tài khoản test. Chạy npm run demo:accounts trên server.",
+        "Chưa tạo tài khoản test. Chạy npm run demo:accounts trên server hoặc tạo tài khoản mới tại /register.",
       );
     const user = await authenticate(body.data.username, body.data.password);
     if (!user)
@@ -71,13 +76,20 @@ export async function POST(request: Request) {
     } catch {
       throw new HttpError(503, "Đăng nhập chưa được cấu hình trên server.");
     }
-    (await cookies()).set(SESSION_COOKIE, signSession(user.id, secret), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: requestProtocol(request) === "https:",
-      path: "/",
-      maxAge: SESSION_TTL,
-    });
+    (await cookies()).set(
+      SESSION_COOKIE,
+      signSession(user.id, secret, Date.now(), {
+        role: user.role,
+        name: user.name,
+      }),
+      {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: requestProtocol(request) === "https:",
+        path: "/",
+        maxAge: SESSION_TTL,
+      },
+    );
     return Response.json({ redirect: portalHome(user.role) });
   } catch (e) {
     return errorResponse(e);
