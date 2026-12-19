@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-19T12:01:11.184Z",
-  "candidatesScanned": 261,
+  "at": "2026-12-19T12:53:18.201Z",
+  "candidatesScanned": 264,
   "ignoredPrivatePaths": [
     ".env.local",
     "demo-accounts.local.md"
