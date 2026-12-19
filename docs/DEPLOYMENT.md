@@ -36,8 +36,8 @@ Redeploy sau khi đổi env. APP_URL chỉ đổi link của tin mới, không s
 Migration không tự chạy khi build. Khi thực sự cần, tạo `.env.migration.local` với DATABASE_URL **direct/unpooled** của đúng DB rồi chạy:
 
 ```powershell
-node --env-file=.env.migration.local --import tsx scripts/migrate.ts
-node --env-file=.env.migration.local --import tsx scripts/seed.ts
+node --env-file=.env.migration.local --import tsx scripts/db/migrate.ts
+node --env-file=.env.migration.local --import tsx scripts/db/seed.ts
 ```
 
 Không reset DB khi cập nhật. Giữ cấu hình external/tracing PDF worker và native assets trong `next.config.ts` để preview PDF hoạt động trên Vercel.
@@ -51,15 +51,18 @@ npm run check:push
 vercel deploy --prod --yes --scope thangnguyens-projects-17556ab7
 ```
 
-Chờ READY và alias production. Kiểm tra trang mở được khi chưa đăng nhập Vercel; nếu gặp 503, xem runtime log và kết nối dịch vụ. `/api/health` chưa kiểm tra DB/Gemini/Discord.
+Chờ READY và alias production. Kiểm tra trang mở được khi chưa đăng nhập Vercel; có thể gọi `/api/health` để kiểm tra DB (`database: "ok"`), còn Gemini/Discord cần kiểm tra theo luồng thực tế.
 
-## Kiểm thử
+## Kiểm thử & CI/CD
+
+GitHub Actions (`.github/workflows/ci.yml`) tự chạy `typecheck`, `lint`, `test`, `check:push`, `build` và job smoke test với `postgres:16` cho nhánh `main` và `develop_function`.
 
 Sau khi chạy local và có file tài khoản:
 
 ```powershell
-node scripts/check-role-portals.mjs
-node scripts/check-step-screens.mjs
+node scripts/checks/check-role-portals.mjs
+node scripts/checks/check-step-screens.mjs
+npm run benchmark:adversarial -- --dry-run
 ```
 
 Hai script chỉ kiểm tra đăng nhập, quyền và màn hình có sẵn. Nếu chưa có ca công bố, kiểm tra public ghi rõ bỏ qua; không tự tạo ca.
@@ -69,7 +72,7 @@ Browser scripts cần Windows/Edge tại `C:/Program Files (x86)/Microsoft/Edge/
 ```powershell
 npm install --prefix "$env:TEMP/hustly-browser-check" --no-save --no-package-lock playwright-core
 $env:DEMO_BASE_URL = 'https://hustly-liveops-demo.vercel.app'
-node scripts/check-browser-navigation.mjs 170b61ea-ef8f-4222-976d-ad7da8d0107e
+node scripts/checks/check-browser-navigation.mjs 170b61ea-ef8f-4222-976d-ad7da8d0107e
 Remove-Item Env:DEMO_BASE_URL
 ```
 
@@ -77,10 +80,11 @@ Thay UUID bằng ca thật ở môi trường đang kiểm tra. Mặc định br
 
 | Lệnh | Tác động |
 |---|---|
-| `node scripts/check-browser-steps.mjs --confirm-discord` | Tạo ca, gọi AI, xác minh/duyệt/phát hành, gửi một tin Discord thật; dùng DEMO_BASE_URL nếu chạy public |
-| `node scripts/check-rule-import.mjs` | Thêm hai điều giả lập, tạo câu hỏi gọi Gemini; dùng DEMO_BASE_URL nếu chạy public |
-| `node scripts/check-booklet.mjs --confirm-import` | Kiểm tra/nạp booklet và gọi AI cho sáu câu trên public; cần PDF gốc local |
-| `node scripts/check-public-demo.mjs` | Audit read-only theo report public mới nhất; cần `.env.production.local` với DATABASE_URL/APP_URL và tài khoản đúng |
+| `node scripts/checks/check-browser-steps.mjs --confirm-discord` | Tạo ca, gọi AI, xác minh/duyệt/phát hành, gửi một tin Discord thật; dùng DEMO_BASE_URL nếu chạy public |
+| `node scripts/checks/check-rule-import.mjs` | Thêm hai điều giả lập, tạo câu hỏi gọi Gemini; dùng DEMO_BASE_URL nếu chạy public |
+| `node scripts/checks/check-booklet.mjs --confirm-import` | Kiểm tra/nạp booklet và gọi AI cho sáu câu trên public; cần PDF gốc local |
+| `node scripts/checks/check-public-demo.mjs` | Audit read-only theo report public mới nhất; cần `.env.production.local` với DATABASE_URL/APP_URL và tài khoản đúng |
+| `npm run benchmark:adversarial -- --run` | Chạy bộ Benchmark 10 câu adversarial trên `DEMO_BASE_URL` (mặc định localhost), ghi kết quả JSON vào `docs/testing/` |
 
 Booklet mặc định đọc `.local-reference/HACK@HUSTLY-Booklet.pdf`; máy khác đặt `BOOKLET_PATH` tới file do BTC cấp. Đọc report trước khi chạy lại thao tác tạo dữ liệu hoặc gửi tin để tránh lặp.
 

@@ -2,7 +2,26 @@
 
 [Về README](../README.md) · [Demo từng bước](DEMO.md) · [Deploy](DEPLOYMENT.md)
 
-Các lệnh dưới đây dùng PowerShell, chạy tại thư mục dự án chứa `package.json`. Cần Node.js 22.3 trở lên (phù hợp thư viện đọc PDF), npm và một Postgres có thể kết nối. Nếu dùng Docker thì cài và mở Docker Desktop trước.
+Các lệnh dưới đây hỗ trợ **Linux/macOS (bash)** và **Windows (PowerShell)**, chạy tại thư mục dự án chứa `package.json`. Cần Node.js 22.3 trở lên (phù hợp thư viện đọc PDF), npm và Docker hoặc một Postgres có thể kết nối.
+
+## 0. Chạy nhanh bằng Docker Compose (khuyên dùng)
+
+Cách nhanh nhất để dựng đủ Postgres + migrate + seed + ứng dụng web trong Docker:
+
+```bash
+cp .env.example .env.local
+npm run demo:accounts
+
+docker compose up -d postgres
+docker compose --profile tools run --rm migrate
+docker compose up --build -d app
+
+curl http://localhost:3000/api/health
+```
+
+> Lưu ý: Các giá trị fallback trong `docker-compose.yml` chỉ dành cho local dev. Khi có `GEMINI_API_KEY`, `GEMINI_MODEL`, `DISCORD_WEBHOOK_URL`, điền vào `.env.local` rồi chạy `docker compose up -d --force-recreate app`.
+
+---
 
 Dùng checkout của nhánh có mã demo, gồm `src/`, `drizzle/`, `scripts/` và `package-lock.json`. Không sao chép env hoặc file tài khoản vào repository public.
 
@@ -101,7 +120,7 @@ Production yêu cầu APP_URL HTTPS để gửi Discord; demo localhost dùng ch
 | Hiện tượng | Kiểm tra và xử lý |
 |---|---|
 | `EADDRINUSE` ở cổng 3000 | Có server khác đang chạy. Dùng phiên đó hoặc dừng đúng tiến trình của dự án rồi khởi động lại. |
-| Báo chưa tải được dữ liệu/503 | Kiểm tra Docker, `pg_isready`, DATABASE_URL, sau đó migrate/seed. Không dùng `/api/health` để kết luận DB/AI/Discord đã tốt; endpoint này chỉ báo trạng thái nền tảng. |
+| Báo chưa tải được dữ liệu/503 | Kiểm tra Docker, `pg_isready`, DATABASE_URL, sau đó migrate/seed. Có thể kiểm tra nhanh bằng `GET /api/health` (trả `database: "ok"` khi DB sẵn sàng; chưa gọi thử Gemini/Discord). |
 | Đăng nhập sai mật khẩu | Dùng file tài khoản đúng máy/môi trường, kiểm tra đủ ba hash, khởi động lại server sau khi tạo hash. |
 | Đăng nhập sai portal/đổi vai tự quay lại | Mở link đúng role; đăng xuất hoặc dùng profile khác. Role không đổi theo URL. |
 | AI chưa sẵn sàng, không có citation | Kiểm tra key/model/quota ở dịch vụ Gemini. Ca đã lưu; tiếp tục xử lý thủ công thay vì gửi lặp. |
