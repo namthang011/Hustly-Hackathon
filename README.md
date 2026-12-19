@@ -17,6 +17,7 @@ Thí sinh gửi câu hỏi → AI tra cứu & trích dẫn nguồn → BTC Opera
 ## Mục lục
 
 - [Nguyên tắc hoạt động](#nguyên-tắc-hoạt-động)
+- [Sơ đồ UML & Luồng hoạt động](#sơ-đồ-uml--luồng-hoạt-động)
 - [Tài khoản demo & Dùng thử nhanh](#tài-khoản-demo--dùng-thử-nhanh)
 - [Chạy local bằng Docker hoặc Node](#chạy-local-bằng-docker-hoặc-node)
 - [Kiểm thử & CI/CD](#kiểm-thử--cicd)
@@ -51,6 +52,202 @@ Mọi quyền đều được kiểm tra ở server, không chỉ ẩn nút trê
 
 - **Trang quyết định công khai** (`/official/[caseId]`) là nguồn chuẩn; **Discord chỉ gửi link dẫn về** kèm tóm tắt ngắn.
 - **Revision bất biến:** `published_revisions` có trigger DB chặn `UPDATE`/`DELETE`. Khi cần đính chính, hệ thống mở lại quy trình xác minh → đề xuất → duyệt → phát hành để tạo revision mới; bản cũ vẫn giữ nguyên lịch sử (`?revision=1`).
+
+---
+
+## Sơ đồ UML & Luồng hoạt động
+
+### 1. Sơ đồ lớp đối tượng miền (UML Class Diagram)
+
+Ánh xạ trực tiếp từ schema cơ sở dữ liệu ([src/server/db/schema.ts](src/server/db/schema.ts)) và logic miền ([src/domain/](src/domain)):
+
+```mermaid
+classDiagram
+    class User {
+        +UUID id
+        +String name
+        +Role role
+        +canReadCase(ownerId) Boolean
+        +canAct(action, proposerId) Boolean
+    }
+
+    class RuleClause {
+        +UUID id
+        +String code
+        +String text
+        +String version
+        +DateTime effectiveFrom
+        +DateTime effectiveTo
+    }
+
+    class Case {
+        +UUID id
+        +UUID createdBy
+        +String question
+        +String category
+        +CaseStatus status
+        +EvidenceStatus evidenceStatus
+        +DateTime createdAt
+    }
+
+    class Claim {
+        +UUID id
+        +UUID caseId
+        +String text
+        +EvidenceStatus evidenceStatus
+    }
+
+    class Citation {
+        +UUID id
+        +UUID caseId
+        +UUID clauseId
+        +String quote
+    }
+
+    class AiDraft {
+        +UUID id
+        +UUID caseId
+        +String content
+        +String model
+        +String promptVersion
+        +String error
+    }
+
+    class Verification {
+        +UUID id
+        +UUID caseId
+        +UUID claimId
+        +UUID operatorId
+        +String source
+        +String finding
+        +EvidenceStatus conclusion
+    }
+
+    class Proposal {
+        +UUID id
+        +UUID caseId
+        +UUID createdBy
+        +String outcome
+        +String content
+        +String rationale
+        +JSONB clauseSnapshot
+    }
+
+    class Approval {
+        +UUID id
+        +UUID proposalId
+        +UUID approverId
+        +String decision
+        +String reason
+    }
+
+    class PublishedRevision {
+        <<Immutable Trigger>>
+        +UUID id
+        +UUID caseId
+        +UUID approvalId
+        +Int revisionNo
+        +String content
+        +JSONB clauseSnapshot
+        +UUID supersedesId
+        +DateTime publishedAt
+    }
+
+    class Delivery {
+        +UUID id
+        +UUID revisionId
+        +String channel
+        +String status
+        +String error
+        +Int attempts
+        +DateTime sentAt
+    }
+
+    User "1" --> "0..*" Case : tạo câu hỏi
+    User "1" --> "0..*" Verification : xác minh
+    User "1" --> "0..*" Proposal : soạn đề xuất
+    User "1" --> "0..*" Approval : phê duyệt
+    Case "1" *-- "0..*" Claim : chứa lời khai
+    Case "1" *-- "0..*" Citation : trích dẫn
+    Case "1" *-- "0..*" AiDraft : lưu nháp AI
+    Case "1" *-- "0..*" Proposal : lịch sử đề xuất
+    Case "1" *-- "0..*" PublishedRevision : lịch sử công bố
+    RuleClause "1" <-- "0..*" Citation : tham chiếu nguyên văn
+    Claim "1" <-- "0..*" Verification : đối chiếu bằng chứng
+    Proposal "1" --> "0..1" Approval : quyết định duy nhất
+    Approval "1" --> "0..1" PublishedRevision : phát hành 1 lần
+    PublishedRevision "0..1" --> "0..1" PublishedRevision : supersedes
+    PublishedRevision "1" *-- "0..1" Delivery : gửi Discord
+```
+
+### 2. Sơ đồ tuần tự xử lý & kiểm soát AI (UML Sequence Diagram)
+
+Thể hiện đầy đủ luồng từ lúc thí sinh đặt câu hỏi, lớp Harness kiểm định AI, xác minh – phê duyệt 2 cấp cho tới phát hành và gửi link Discord:
+
+```mermaid
+sequenceDiagram
+    actor Participant as Thí sinh
+    participant Server as API & Harness
+    participant AI as Gemini AI
+    participant DB as PostgreSQL
+    actor Operator as BTC Operator
+    actor Approver as BTC Approver
+    participant Discord as Discord Webhook
+
+    Participant->>Server: POST /api/cases (câu hỏi + xác nhận dữ liệu công khai)
+    Server->>DB: Lưu Case (PENDING_VERIFICATION) + Claim (UNVERIFIED)
+    Server->>DB: Lấy RuleClause đang hiệu lực
+    Server->>AI: Gửi câu hỏi + danh sách sourceExcerpts
+    AI-->>Server: Trả về category, evidence, claims, sourceIds, draft
+    Server->>Server: Đối chiếu sourceId -> quote nguyên văn & kiểm điều kiện canAnswerFaq
+
+    alt FAQ VERIFIED, đủ trích dẫn hợp lệ và không có claims
+        Server->>DB: Cập nhật Case = ANSWERED + lưu Citation & AiDraft
+        Server-->>Participant: Hiển thị câu trả lời hỗ trợ kèm trích dẫn điều khoản
+    else UNVERIFIED, CONFLICTED hoặc AI lỗi
+        Server->>DB: Giữ Case = PENDING_VERIFICATION (đưa vào Decision Queue)
+        Server-->>Participant: Thông báo ca đang chờ BTC xử lý
+
+        loop Cho từng lời khai (Claim)
+            Operator->>Server: POST /api/cases/:id/verify (nguồn, kết quả, kết luận)
+            Server->>DB: Lưu Verification & cập nhật EvidenceStatus
+        end
+
+        Operator->>Server: POST /api/cases/:id/proposals (GRANT hoặc DENY + điều khoản)
+        Server->>Server: Kiểm proposalBlocker (chặn GRANT nếu còn UNVERIFIED)
+        Server->>DB: Lưu Proposal + clauseSnapshot, đổi Case = PENDING_APPROVAL
+
+        Approver->>Server: POST /api/proposals/:id/decision (APPROVE/REJECT + lý do)
+        Server->>Server: Kiểm approverId khác proposerId & bắt buộc có lý do
+        alt REJECT (Từ chối đề xuất)
+            Server->>DB: Lưu Approval(REJECT), trả Case về PENDING_VERIFICATION
+        else APPROVE (Phê duyệt)
+            Server->>DB: Lưu Approval(APPROVE), đổi Case = APPROVED
+            Approver->>Server: POST /api/proposals/:id/publish (xác nhận công khai)
+            Server->>DB: Tạo PublishedRevision bất biến + Delivery(PENDING), Case = PUBLISHED
+            Server->>Discord: POST webhook (chỉ gửi tóm tắt + link /official/:caseId)
+            Discord-->>Server: 2xx (SENT) hoặc lỗi (FAILED, Approver retry tối đa 3 lần)
+        end
+    end
+```
+
+### 3. Sơ đồ máy trạng thái của một Ca (UML State Machine Diagram)
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING_VERIFICATION : Thí sinh gửi câu hỏi (lưu trước khi gọi AI)
+
+    PENDING_VERIFICATION --> ANSWERED : AI đạt VERIFIED + quote hợp lệ + 0 claims
+    PENDING_VERIFICATION --> PENDING_APPROVAL : Operator xác minh đủ claims & gửi Proposal
+
+    PENDING_APPROVAL --> PENDING_VERIFICATION : Approver từ chối đề xuất kèm lý do
+    PENDING_APPROVAL --> APPROVED : Approver phê duyệt đề xuất kèm lý do
+
+    APPROVED --> PUBLISHED : Approver chủ động xác nhận phát hành (tạo Revision N)
+
+    PUBLISHED --> PENDING_VERIFICATION : Operator mở đính chính (Revision cũ vẫn công khai)
+    ANSWERED --> [*]
+```
 
 ---
 
