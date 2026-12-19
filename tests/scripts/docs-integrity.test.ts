@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const DOC_FILES = [
   "README.md",
+  "docs/ARCHITECTURE.md",
   "docs/DEMO.md",
   "docs/LOCAL_SETUP.md",
   "docs/DEPLOYMENT.md",
@@ -19,6 +20,27 @@ const SUPPORTED_MERMAID_HEADERS = [
   "graph",
   "erDiagram",
 ];
+
+const MERMAID_SEQUENCE_KEYWORDS = new Set([
+  "participant",
+  "actor",
+  "loop",
+  "alt",
+  "else",
+  "opt",
+  "par",
+  "and",
+  "rect",
+  "end",
+  "note",
+  "activate",
+  "deactivate",
+  "box",
+  "break",
+  "critical",
+  "option",
+  "autonumber",
+]);
 
 describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
   it("mọi liên kết nội bộ trong README và docs đều trỏ tới file tồn tại", () => {
@@ -41,15 +63,19 @@ describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
     expect(missing).toEqual([]);
   });
 
-  it("các khối mã và sơ đồ Mermaid trong README đóng mở cân đối và đúng loại hỗ trợ", () => {
+  it("README dẫn link sang docs/ARCHITECTURE.md và các sơ đồ Mermaid hợp lệ", () => {
     const readme = fs.readFileSync("README.md", "utf8");
-    const fenceCount = (readme.match(/```/g) ?? []).length;
-    expect(fenceCount % 2).toBe(0);
+    expect((readme.match(/```/g) ?? []).length % 2).toBe(0);
+    expect(readme.includes("docs/ARCHITECTURE.md")).toBe(true);
+    expect(readme.includes("```mermaid")).toBe(false);
 
-    const mermaidBlocks = [...readme.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) =>
+    const arch = fs.readFileSync("docs/ARCHITECTURE.md", "utf8");
+    expect((arch.match(/```/g) ?? []).length % 2).toBe(0);
+
+    const mermaidBlocks = [...arch.matchAll(/```mermaid\r?\n([\s\S]*?)```/g)].map((m) =>
       m[1].trim(),
     );
-    expect(mermaidBlocks.length).toBeGreaterThanOrEqual(3);
+    expect(mermaidBlocks.length).toBe(3);
 
     const headers = mermaidBlocks.map((block) => block.split(/\r?\n/)[0].trim());
     for (const firstLine of headers) {
@@ -63,12 +89,22 @@ describe("Tính toàn vẹn tài liệu & sơ đồ UML", () => {
     expect(headers.some((h) => h.startsWith("sequenceDiagram"))).toBe(true);
     expect(headers.some((h) => h.startsWith("stateDiagram"))).toBe(true);
 
-    // Regression guard: Mermaid sequenceDiagram breaks when message text contains "->" or extra ":"
+    // Regression guard for Mermaid sequenceDiagram parser on GitHub
     const seqBlock = mermaidBlocks.find((b) => b.startsWith("sequenceDiagram"))!;
     for (const line of seqBlock.split(/\r?\n/)) {
-      const msgMatch = line.match(/^\s*[A-Za-z0-9_]+(?:-->>|->>|->|-->)[A-Za-z0-9_]+:\s*(.+)$/);
+      const declMatch = line.match(/^\s*(?:actor|participant)\s+([A-Za-z0-9_]+)\b/i);
+      if (declMatch) {
+        const id = declMatch[1];
+        expect(
+          MERMAID_SEQUENCE_KEYWORDS.has(id.toLowerCase()),
+          `Sequence actor/participant ID cannot be a reserved Mermaid keyword: ${id}`,
+        ).toBe(false);
+      }
+      const msgMatch = line.match(/^\s*([A-Za-z0-9_]+)(?:-->>|->>|->|-->)([A-Za-z0-9_]+):\s*(.+)$/);
       if (msgMatch) {
-        const message = msgMatch[1];
+        const [, from, to, message] = msgMatch;
+        expect(MERMAID_SEQUENCE_KEYWORDS.has(from.toLowerCase()), `Reserved sender keyword: ${from}`).toBe(false);
+        expect(MERMAID_SEQUENCE_KEYWORDS.has(to.toLowerCase()), `Reserved target keyword: ${to}`).toBe(false);
         expect(message.includes("->"), `Sequence message must not contain "->": ${line}`).toBe(false);
         expect(message.includes(":"), `Sequence message must not contain ":": ${line}`).toBe(false);
       }
